@@ -1,0 +1,26 @@
+@use './theme' as theme;
+@use './typography' as type;
+
+@mixin filter {
+  @include type.text(item);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: theme.$surface-selected;
+  color: theme.$text-body;
+  white-space: nowrap;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+@mixin selected {
+  background: theme.$text-primary;
+  color: theme.$on-primary;
+  font-weight: 600;
+  box-shadow: none;
+}

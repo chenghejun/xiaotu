@@ -1,0 +1,28 @@
+// Shared palette, compiled to static colors for WeChat mini programs and H5.
+$primary: #FF5500;
+$primary-hover: #E64D00;
+$primary-text: #B83D00;
+$primary-soft: #FFF3EB;
+$primary-muted: #FFE2D0;
+$primary-border: #FFD2BE;
+$primary-light: #FFB28C;
+$primary-glow: #FF8C52;
+$primary-gradient: #FF6B24;
+$surface-soft: #F6F7F8;
+$on-primary: #FFFFFF;
+$on-primary-large: #FFFFFF;
+$text-primary: #171717;
+$text-body: #3F3F46;
+// Readable mobile captions; the desktop reference gray is too light at 12px.
+$text-secondary: #68707C;
+$text-muted: #A6ABB4;
+$page: #FFFFFF;
+$surface: #FFFFFF;
+$surface-selected: #F1F2F4;
+$border: #E7E9ED;
+$border-strong: #C9CDD3;
+$success: #16A34A;
+$error: #DC2626;
+
+// Shared image corner radius: an 8px choice within the visual skill's 6–10px range.
+$radius-media: 8px;

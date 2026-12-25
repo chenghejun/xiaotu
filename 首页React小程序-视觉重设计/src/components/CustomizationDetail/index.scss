@@ -1,0 +1,71 @@
+@use '../../styles/theme' as theme;
+@use '../../styles/typography' as type;
+@use '../../styles/buttons' as buttons;
+
+.custom-detail-content { min-height: 100%; padding-top: 39px; }
+.custom-detail-page .custom-shell-footer { padding-bottom: 42px; }
+.custom-detail-page.custom-shell--weapp .custom-shell-footer { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.custom-detail-gallery { position: relative; width: 100%; height: 0; padding-bottom: 100%; overflow: hidden; border-radius: theme.$radius-media; background: theme.$surface-soft; }
+.custom-detail-swiper { position: absolute; inset: 0; width: 100%; height: 100%; }
+.custom-detail-photo { display: block; width: 100%; height: 100%; }
+.custom-detail-pagination { display: flex; align-items: center; justify-content: center; gap: 0; height: 24px; margin-top: 39px; }
+.custom-detail-pagination .custom-detail-dot { position: relative; display: block; width: 14px; height: 24px; }
+.custom-detail-dot::before { content: ''; position: absolute; top: 9px; left: 4px; width: 6px; height: 6px; border-radius: 50%; background: theme.$border; transition: background-color .15s; }
+.custom-detail-dot--active::before { background: theme.$primary; }
+.custom-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  width: 100%;
+}
+.custom-detail-actions .custom-detail-edit {
+  @include buttons.secondary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 104px;
+  height: 46px;
+  border-radius: 999px;
+  background: theme.$surface-soft;
+  border: 1px solid theme.$border;
+  color: theme.$text-primary;
+  font-size: 14px;
+  font-weight: 500;
+  flex: none;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .02);
+  transition: all .16s ease;
+}
+.custom-detail-actions .custom-detail-edit:active {
+  background: theme.$surface-selected;
+  transform: scale(.98);
+}
+.custom-detail-edit-svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: theme.$text-body;
+}
+.custom-detail-actions .custom-detail-main {
+  @include buttons.primary;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 46px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.custom-detail-actions .custom-detail-main--purchased {
+  @include buttons.secondary;
+  border-color: theme.$border-strong;
+  background: theme.$surface;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: none;
+}

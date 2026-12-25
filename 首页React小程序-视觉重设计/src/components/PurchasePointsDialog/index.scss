@@ -1,0 +1,179 @@
+@use '../../styles/theme' as theme;
+@use '../../styles/typography' as type;
+@use '../../styles/buttons' as buttons;
+
+.points-dialog-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  padding-top: calc(24px + env(safe-area-inset-top));
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  background: rgba(23, 23, 23, .4);
+}
+
+.points-dialog {
+  width: 100%;
+  max-width: 343px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: theme.$surface;
+  box-shadow: 0 16px 48px rgba(23, 23, 23, .14);
+}
+
+.points-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.points-dialog-title {
+  @include type.text(page);
+  color: theme.$text-primary;
+}
+
+.points-dialog-close {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: theme.$surface-soft;
+
+  &::after { border: 0; }
+
+  view {
+    position: absolute;
+    top: 15px;
+    left: 9px;
+    width: 14px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: theme.$text-secondary;
+    transform: rotate(45deg);
+  }
+
+  view + view { transform: rotate(-45deg); }
+  &:active { background: theme.$surface-selected; }
+}
+
+.points-dialog-packages {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.points-dialog-package {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 27px 4px 14px;
+  overflow: visible;
+  border: 1px solid theme.$border;
+  border-radius: 14px;
+  background: theme.$surface;
+  color: theme.$text-primary;
+  box-shadow: 0 2px 6px rgba(23, 23, 23, .02);
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+
+  &::after { border: 0; }
+  &:active { background: theme.$surface-soft; }
+}
+
+.points-dialog-package--selected {
+  border-color: theme.$primary;
+  background: #FFF9F5;
+  box-shadow: 0 6px 16px rgba(theme.$primary, .1);
+
+  .points-dialog-amount,
+  .points-dialog-price { color: theme.$primary; }
+}
+
+.points-dialog-recommend {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border-radius: 0 0 6px 6px;
+  background: theme.$primary;
+  color: theme.$on-primary;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(theme.$primary, .18);
+}
+
+.points-dialog-quantity {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.points-dialog-amount {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.points-dialog-unit {
+  @include type.text(label);
+  color: theme.$text-secondary;
+}
+
+.points-dialog-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 28px;
+  white-space: nowrap;
+
+  text:first-child { font-size: 13px; line-height: 18px; font-weight: 600; }
+}
+
+.points-dialog-tag {
+  @include type.text(label);
+  margin-top: 8px;
+  padding: 1px 6px;
+  border: 1px solid theme.$primary-border;
+  border-radius: 4px;
+  background: theme.$primary-soft;
+  color: theme.$primary-text;
+  white-space: nowrap;
+}
+
+.points-dialog-buy {
+  @include buttons.primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  margin: 24px 0 0;
+  padding: 0 16px;
+  border: 0;
+
+  &::after { border: 0; }
+}

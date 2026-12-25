@@ -1,0 +1,79 @@
+@use 'sass:math';
+@use '../../styles/theme' as theme;
+@use '../../styles/typography' as type;
+
+$template-card-width: 164px;
+$template-photo-height: math.div($template-card-width * 4, 3);
+
+.templates-page {
+  position: absolute; top: 0; left: 0; z-index: 3;
+  width: 375px; max-width: 100%; height: 100%;
+  overflow: hidden; background: #f7f7f7; color: theme.$text-primary;
+  font-family: type.$family;
+}
+.templates-page::before { content: ''; position: absolute; left: -80px; top: 112px; width: 210px; height: 210px; border-radius: 50%; background: rgba(theme.$primary, .12); pointer-events: none; }
+.templates-status { position: absolute; inset: 0 0 auto; z-index: 6; height: 44px; padding: 16px 18px 0 21px; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; background: rgba(255,255,255,.98); width: 100%; }
+.templates-time { @include type.text(system); }
+.templates-status-icons { height: 14px; display: flex; align-items: center; gap: 6px; }
+.templates-wifi { width: 15px; height: 10px; border: 2px solid #050505; border-color: #050505 transparent transparent; border-radius: 50%; position: relative; }
+.templates-wifi::after { content: ''; position: absolute; left: 4px; top: 5px; width: 4px; height: 4px; border-radius: 50%; background: #050505; }
+.templates-signal { width: 16px; height: 12px; background: linear-gradient(to right,#050505 0 3px,transparent 3px 5px,#050505 5px 8px,transparent 8px 10px,#050505 10px 13px,transparent 13px 14px,#050505 14px 16px); clip-path: polygon(0 75%,18% 75%,18% 55%,42% 55%,42% 35%,65% 35%,65% 15%,100% 15%,100% 100%,0 100%); }
+.templates-battery { width: 22px; height: 11px; padding: 1px; border: 1px solid #050505; border-radius: 3px; box-sizing: border-box; }
+.templates-battery > * { display: block; width: 17px; height: 7px; border-radius: 1px; background: theme.$primary; }
+.templates-header { position: absolute; top: 44px; left: 0; right: 0; z-index: 6; width: 100%; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.98); border-bottom: 1px solid #eeeeee; }
+.templates-title { @include type.text(page); }
+.templates-capsule { position: absolute; right: 14px; top: 7px; width: 78px; height: 30px; border-radius: 18px; background: #f5f5f5; display: flex; align-items: center; justify-content: space-evenly; font-size: 11px; }
+.templates-capsule view { width: 1px; height: 16px; background: rgba(0,0,0,.15); }
+.templates-content {
+  position: absolute;
+  top: 88px;
+  left: 0;
+  right: 0;
+  bottom: 83px;
+  width: 100%;
+  background: transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+    color: transparent;
+  }
+}
+/* Category sections use the existing visual tokens and horizontal miniapp scrolling. */
+.templates-sections { padding: 14px 0 24px; }
+.templates-section + .templates-section { margin-top: 22px; }
+.templates-section-header { display: flex; align-items: center; justify-content: space-between; min-height: 24px; margin: 0 16px 10px; }
+.templates-section-heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.templates-section-accent { flex: none; width: 3px; height: 14px; border-radius: 2px; background: theme.$primary; }
+.templates-section-title { @include type.text(section); color: theme.$text-primary; }
+.templates-section-entry { flex: none; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 8px; background: theme.$surface-soft; }
+.templates-section-entry .templates-chevron { width: 6px; height: 6px; margin-right: 2px; border-color: theme.$text-body; }
+.templates-chevron { width: 7px; height: 7px; border-top: 1.5px solid theme.$text-secondary; border-right: 1.5px solid theme.$text-secondary; transform: rotate(45deg); margin-right: 3px; }
+.templates-row-frame { overflow: hidden; }
+.templates-row { width: 100%; white-space: nowrap; overscroll-behavior-x: none; }
+.templates-row-list { display: inline-flex; align-items: stretch; gap: 8px; padding: 0 16px; transition: transform 320ms cubic-bezier(.22, 1, .36, 1); }
+.templates-row-list--dragging { transition: none; }
+.template-card { flex: none; width: $template-card-width; overflow: hidden; border-radius: theme.$radius-media; background: theme.$surface; }
+.template-photo { display: block; width: $template-card-width; height: $template-photo-height; object-fit: cover; border-radius: theme.$radius-media; }
+.template-card-copy { display: flex; align-items: center; justify-content: flex-start; height: 30px; padding: 0; text-align: left; }
+.template-card-title { @include type.text(label); display: block; width: 100%; min-width: 0; overflow: hidden; color: theme.$text-body; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.templates-row-more { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 70px; height: $template-photo-height; border-radius: theme.$radius-media; background: theme.$surface; }
+.templates-row-more-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid theme.$border; border-radius: 50%; }
+.templates-row-more-label { @include type.text(caption); color: theme.$text-secondary; writing-mode: vertical-rl; letter-spacing: 2px; }
+.templates-row-more--ready .templates-row-more-icon { border-color: theme.$primary-border; background: theme.$primary-soft; }
+.templates-row-more--ready .templates-chevron { border-color: theme.$primary; }
+.templates-row-more--ready .templates-row-more-label { color: theme.$primary-text; }
+
+.template-card:active, .templates-row-more:active, .templates-section-header:active { opacity: .75; }
+.templates-page--weapp .templates-status,.templates-page--weapp .templates-capsule { display: none; }
+.templates-page--weapp .templates-header { top: env(safe-area-inset-top); }
+.templates-page--weapp .templates-content { top: calc(env(safe-area-inset-top) + 44px); bottom: calc(49px + env(safe-area-inset-bottom)); }
+
+.templates-page { background: theme.$page; }
+.templates-page::before { display: none; }
+.templates-status, .templates-header { background: theme.$surface; }
+.templates-header { border-color: theme.$border; }
+.templates-capsule { background: theme.$surface-soft; }

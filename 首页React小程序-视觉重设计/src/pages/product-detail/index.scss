@@ -1,0 +1,90 @@
+@use '../../styles/theme' as theme;
+@use '../../styles/typography' as type;
+@use '../../styles/buttons' as buttons;
+
+.detail-page { position: relative; width: 100%; max-width: 375px; height: 100vh; margin: 0 auto; overflow: hidden; background: theme.$page; color: theme.$text-primary; font-family: type.$family; }
+.detail-status { position: absolute; inset: 0 0 auto; z-index: 5; height: 44px; padding: 16px 19px 0 21px; display: flex; align-items: center; justify-content: space-between; background: theme.$surface; }
+.detail-time { @include type.text(system); }
+.detail-status-icons { height: 14px; display: flex; align-items: center; gap: 6px; }
+.detail-signal { width: 16px; height: 12px; background: linear-gradient(to right,#171717 0 3px,transparent 3px 5px,#171717 5px 8px,transparent 8px 10px,#171717 10px 13px,transparent 13px 14px,#171717 14px 16px); clip-path: polygon(0 75%,18% 75%,18% 55%,42% 55%,42% 35%,65% 35%,65% 15%,100% 15%,100% 100%,0 100%); }
+.detail-wifi { position: relative; width: 15px; height: 10px; border: 2px solid theme.$text-primary; border-color: theme.$text-primary transparent transparent; border-radius: 50%; }
+.detail-wifi::after { content: ''; position: absolute; left: 4px; top: 5px; width: 4px; height: 4px; border-radius: 50%; background: theme.$text-primary; }
+.detail-battery { width: 22px; height: 11px; padding: 1px; border: 1px solid theme.$text-primary; border-radius: 3px; }
+.detail-battery > view { display: block; width: 17px; height: 7px; border-radius: 1px; background: theme.$text-primary; }
+.detail-header { position: absolute; z-index: 5; top: 44px; left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: center; background: theme.$surface; }
+.detail-back { position: absolute; left: 14px; top: 0; width: 42px; height: 44px; display: flex; align-items: center; }
+.detail-back > view { width: 11px; height: 11px; border-left: 2px solid theme.$text-primary; border-bottom: 2px solid theme.$text-primary; transform: rotate(45deg); }
+.detail-header-title { @include type.text(page); }
+.detail-capsule { position: absolute; right: 14px; top: 7px; width: 78px; height: 30px; border: 1px solid theme.$border; border-radius: 18px; display: flex; align-items: center; justify-content: space-evenly; font-size: 11px; }
+.detail-capsule view { width: 1px; height: 16px; background: theme.$border-strong; }
+.detail-scroll { position: absolute; top: 88px; left: 0; right: 0; bottom: 76px; width: 100%; background: theme.$surface-soft; }
+.detail-hero { position: relative; width: 100%; aspect-ratio: 1; }
+.detail-hero-image { display: block; width: 100%; height: 100%; }
+.detail-image-count { @include type.text(caption); position: absolute; bottom: 36px; right: 16px; min-width: 38px; padding: 3px 7px; border-radius: 12px; color: theme.$on-primary; background: rgba(23,23,23,.55); text-align: center; }
+.detail-summary { position: relative; z-index: 1; margin-top: -28px; padding: 24px 16px 16px; border-radius: 20px 20px 0 0; background: theme.$surface; }
+.detail-price-row { min-height: 36px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.detail-price-group { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+.detail-price { @include type.text(amount); color: theme.$primary; white-space: nowrap; }
+.detail-price text { font-size: 16px; }
+.detail-original-price { @include type.text(body); color: theme.$text-muted; text-decoration: line-through; white-space: nowrap; }
+.detail-sold { @include type.text(caption); color: theme.$text-secondary; white-space: nowrap; }
+.detail-discount-row { height: 30px; margin-top: 5px; display: flex; align-items: center; justify-content: space-between; }
+.detail-discount { @include type.text(label); padding: 3px 8px; border-radius: 4px; color: theme.$primary-text; background: theme.$primary-soft; border: 1px solid theme.$primary-border; }
+.detail-discount-arrow { width: 20px; height: 20px; border-radius: 50%; background: theme.$primary-soft; display: flex; align-items: center; justify-content: center; }
+.detail-discount-arrow > view { width: 6px; height: 6px; border-top: 1.5px solid theme.$primary; border-right: 1.5px solid theme.$primary; transform: rotate(45deg); }
+.detail-product-name { @include type.text(section); display: block; margin-top: 9px; color: theme.$text-primary; }
+.detail-assurance { height: 31px; margin-top: 16px; padding: 0 11px; border-radius: 6px; display: flex; align-items: center; gap: 7px; color: theme.$primary-text; background: #FFF6EE; }
+.detail-assurance text:last-child { @include type.text(item); }
+.detail-shield { width: 17px; height: 18px; border-radius: 6px 6px 9px 9px; display: flex; align-items: center; justify-content: center; color: theme.$on-primary; background: theme.$primary; font-size: 11px; line-height: 18px; }
+.detail-summary-rule { height: 1px; margin: 14px 0 12px; background: theme.$border; }
+.detail-spec { min-height: 62px; padding: 10px 12px; border: 1px solid theme.$border; border-radius: 8px; background: theme.$surface-soft; display: flex; align-items: center; gap: 12px; }
+.detail-spec-icon { width: 17px; height: 19px; flex: none; display: flex; flex-direction: column; justify-content: space-between; }
+.detail-spec-icon > view { height: 4px; width: 12px; border-left: 4px solid theme.$text-body; border-top: 1px solid theme.$text-body; border-bottom: 1px solid theme.$text-body; }
+.detail-spec-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.detail-spec-selected { @include type.text(item); color: theme.$text-primary; }
+.detail-spec-note { @include type.text(caption); color: theme.$text-secondary; }
+.detail-chevron { width: 8px; height: 8px; flex: none; border-right: 1.5px solid theme.$text-secondary; border-top: 1.5px solid theme.$text-secondary; transform: rotate(45deg); }
+.detail-custom-section { padding: 18px 16px 15px; background: theme.$surface-soft; }
+.detail-section-title { @include type.text(section); color: theme.$text-primary; }
+.detail-custom-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin-top: 10px; }
+.detail-custom-item { position: relative; width: 100%; height: 0; padding-bottom: 100%; overflow: hidden; border-radius: theme.$radius-media; background: theme.$surface; }
+.detail-custom-image { position: absolute; inset: 0; width: 100%; height: 100%; }
+.detail-carousel-dots { height: 7px; margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 0; }
+.detail-carousel-dots > view { width: 11px; height: 4px; border-radius: 4px; background: theme.$border-strong; }
+.detail-carousel-dots > .detail-carousel-dot--active { width: 14px; background: theme.$primary; }
+.detail-info-section { background: theme.$surface; }
+.detail-info-heading { height: 58px; padding: 14px 16px 9px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.detail-info-heading text { @include type.text(section); }
+.detail-info-heading > view { width: 22px; height: 3px; margin-left: 17px; border-radius: 2px; background: theme.$primary; }
+.detail-info-body { padding: 12px 12px 28px; border-top: 1px solid theme.$border; }
+.detail-description-photo { display: block; width: 100%; height: auto; border-radius: theme.$radius-media; }
+.detail-description-copy { padding: 10px 1px 0; display: flex; flex-direction: column; gap: 6px; }
+.detail-description-title { @include type.text(card-title); margin-bottom: 3px; }
+.detail-description-line { @include type.text(body); color: theme.$text-body; }
+.detail-top { position: absolute; right: 16px; bottom: 100px; z-index: 4; width: 48px; height: 48px; border: 1px solid theme.$border; border-radius: 50%; background: rgba(255,255,255,.96); box-shadow: 0 2px 12px rgba(23,23,23,.09); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.detail-top text:first-child { height: 21px; color: theme.$primary; font-size: 23px; line-height: 21px; }
+.detail-top text:last-child { @include type.text(caption); color: theme.$text-body; font-size: 10px; }
+.detail-footer { position: absolute; z-index: 5; bottom: 0; left: 0; right: 0; height: 76px; padding: 8px 16px 20px; border-top: 1px solid theme.$border; background: theme.$surface; display: flex; align-items: flex-start; gap: 15px; }
+.detail-footer-tools { width: 143px; height: 46px; flex: none; display: flex; justify-content: space-between; }
+.detail-footer-tool { width: 42px; height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.detail-footer-tool image { width: 18px; height: 18px; }
+.detail-footer-tool text { @include type.text(caption); color: theme.$text-body; font-size: 11px; line-height: 14px; white-space: nowrap; }
+.detail-footer-tool--favorite image { filter: invert(39%) sepia(98%) saturate(5481%) hue-rotate(360deg) brightness(104%) contrast(106%); }
+.detail-footer-tool--favorite text { color: theme.$primary-text; }
+.detail-customize-button { @include buttons.primary; flex: 1; height: 44px; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.detail-safe-bar { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; border-radius: 5px; background: #333; transform: translateX(-50%); }
+.detail-modal-mask { position: absolute; z-index: 10; inset: 0; background: rgba(23,23,23,.36); display: flex; align-items: flex-end; }
+.detail-spec-sheet { width: 100%; padding: 10px 20px 32px; border-radius: 16px 16px 0 0; background: theme.$surface; }
+.detail-sheet-handle { width: 34px; height: 4px; margin: 0 auto 18px; border-radius: 3px; background: theme.$border-strong; }
+.detail-sheet-head { display: flex; justify-content: space-between; align-items: center; }
+.detail-sheet-head text:first-child { @include type.text(section); }
+.detail-sheet-head text:last-child { width: 32px; text-align: right; color: theme.$text-secondary; font-size: 24px; }
+.detail-sheet-value { @include type.text(item); display: block; margin-top: 22px; color: theme.$text-primary; }
+.detail-sheet-note { @include type.text(caption); display: block; margin-top: 6px; color: theme.$text-secondary; }
+.detail-sheet-confirm { @include buttons.primary; height: 44px; margin-top: 28px; display: flex; align-items: center; justify-content: center; }
+.detail-page--weapp .detail-status,.detail-page--weapp .detail-capsule,.detail-page--weapp .detail-safe-bar { display: none; }
+.detail-page--weapp .detail-header { top: env(safe-area-inset-top); }
+.detail-page--weapp .detail-scroll { top: calc(env(safe-area-inset-top) + 44px); bottom: calc(76px + env(safe-area-inset-bottom)); }
+.detail-page--weapp .detail-footer { bottom: env(safe-area-inset-bottom); }
+.detail-page--weapp .detail-top { bottom: calc(100px + env(safe-area-inset-bottom)); }
+.detail-page--weapp .detail-spec-sheet { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }

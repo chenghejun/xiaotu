@@ -1,0 +1,325 @@
+@use '../../styles/theme' as theme;
+@use '../../styles/typography' as type;
+@use '../../styles/buttons' as buttons;
+
+// Shared brand tokens, with a quieter white canvas for the recharge flow.
+.recharge-page {
+  position: relative;
+  width: 100%;
+  max-width: 375px;
+  height: 100vh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: theme.$page;
+  color: theme.$text-primary;
+  font-family: type.$family;
+}
+.recharge-status {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  width: 100%;
+  height: 44px;
+  padding: 16px 18px 0 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: theme.$surface;
+}
+.recharge-time { @include type.text(system); }
+.recharge-status-icons { height: 14px; display: flex; align-items: center; gap: 6px; }
+.recharge-wifi { position: relative; width: 15px; height: 10px; border: 2px solid #050505; border-color: #050505 transparent transparent; border-radius: 50%; }
+.recharge-wifi::after { content: ''; position: absolute; left: 4px; top: 5px; width: 4px; height: 4px; border-radius: 50%; background: #050505; }
+.recharge-signal { width: 16px; height: 12px; background: linear-gradient(to right, #050505 0 3px, transparent 3px 5px, #050505 5px 8px, transparent 8px 10px, #050505 10px 13px, transparent 13px 14px, #050505 14px 16px); clip-path: polygon(0 75%, 18% 75%, 18% 55%, 42% 55%, 42% 35%, 65% 35%, 65% 15%, 100% 15%, 100% 100%, 0 100%); }
+.recharge-battery { width: 22px; height: 11px; padding: 1px; border: 1px solid #050505; border-radius: 3px; }
+.recharge-battery > * { display: block; width: 17px; height: 7px; border-radius: 1px; background: theme.$primary; }
+.recharge-header {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: theme.$surface;
+}
+.recharge-back { position: absolute; left: 14px; top: 0; width: 42px; height: 44px; display: flex; align-items: center; }
+.recharge-back > * { width: 11px; height: 11px; border-left: 2px solid theme.$text-primary; border-bottom: 2px solid theme.$text-primary; transform: rotate(45deg); }
+.recharge-title { @include type.text(page); }
+.recharge-capsule { position: absolute; right: 14px; top: 7px; width: 78px; height: 30px; border-radius: 18px; background: theme.$surface-soft; display: flex; align-items: center; justify-content: space-evenly; font-size: 11px; }
+.recharge-capsule view { width: 1px; height: 16px; background: rgba(0, 0, 0, .15); }
+.recharge-content { position: absolute; top: 88px; left: 0; right: 0; bottom: 96px; width: 100%; background: theme.$page; }
+
+// Compact balance masthead.
+.recharge-balance {
+  position: relative;
+  height: 124px;
+  margin: 16px 20px 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(115deg, #FFF3EB 0%, #FFF8F3 58%, #FFF0E4 100%);
+}
+.recharge-balance-main { position: relative; height: 124px; display: flex; align-items: center; padding: 0 22px; }
+.recharge-balance-copy { position: relative; z-index: 1; display: flex; align-items: baseline; gap: 8px; }
+.recharge-balance-number { @include type.text(balance); }
+.recharge-balance-unit { @include type.text(item); color: theme.$text-body; }
+.recharge-balance-art { position: absolute; top: -10px; right: 1px; width: 146px; height: 146px; pointer-events: none; }
+.recharge-balance-note-icon { position: relative; width: 14px; height: 16px; flex: none; }
+.recharge-balance-note-icon::after { content: ''; position: absolute; left: 7px; top: 7px; height: 8px; width: 1.5px; background: theme.$primary; border-radius: 2px; }
+.recharge-balance-note-icon > view { position: absolute; left: 1px; top: 4px; width: 7px; height: 5px; border-radius: 0 6px 0 6px; background: theme.$primary; transform: rotate(10deg); }
+.recharge-balance-note-icon > view:last-child { left: 7px; top: 1px; transform: rotate(-72deg); }
+
+// Sections sit directly on the page with curated card components
+.recharge-section { margin: 26px 20px 0; }
+.recharge-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.recharge-section-title { @include type.text(section); color: theme.$text-primary; letter-spacing: -.2px; }
+.recharge-section-badge {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: theme.$primary-soft;
+  border: 1px solid theme.$primary-border;
+  color: theme.$primary;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.recharge-section-badge-dot { width: 4px; height: 4px; border-radius: 50%; background: theme.$primary; }
+
+.recharge-packages { display: flex; gap: 9px; align-items: stretch; }
+.recharge-package {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 27px 4px 14px;
+  border: 1.5px solid theme.$border;
+  border-radius: 14px;
+  background: theme.$surface;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(17, 17, 17, .02);
+  transition: all .2s cubic-bezier(.25, 1, .5, 1);
+  user-select: none;
+}
+.recharge-package:hover { border-color: theme.$border-strong; }
+.recharge-package--selected {
+  border-color: theme.$primary;
+  background: linear-gradient(180deg, #FFF9F5 0%, #FFFFFF 100%);
+  box-shadow: 0 8px 22px rgba(theme.$primary, .12), 0 2px 6px rgba(theme.$primary, .04);
+  transform: translateY(-2px);
+}
+
+.recharge-package-badge {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #FF6B24 0%, #FF5500 100%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 3.5px 8px;
+  border-radius: 0 0 7px 7px;
+  white-space: nowrap;
+  letter-spacing: .3px;
+  box-shadow: 0 2px 5px rgba(theme.$primary, .25);
+  z-index: 2;
+}
+
+.recharge-package-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1px;
+}
+
+.recharge-package-points-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+.recharge-package-points-num {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  color: theme.$text-primary;
+  transition: color .2s ease;
+}
+.recharge-package--selected .recharge-package-points-num { color: theme.$primary; }
+.recharge-package-points-unit {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: theme.$text-secondary;
+}
+
+.recharge-package-price-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px;
+  white-space: nowrap;
+}
+.recharge-package-currency {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  color: theme.$text-primary;
+  transition: color .2s ease;
+}
+.recharge-package--selected .recharge-package-currency { color: theme.$primary; }
+.recharge-package-price-num {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 28px;
+  font-variant-numeric: tabular-nums;
+  color: theme.$text-primary;
+  letter-spacing: -.5px;
+  transition: color .2s ease;
+}
+.recharge-package--selected .recharge-package-price-num { color: theme.$primary; }
+
+.recharge-package-tag {
+  margin-top: 8px;
+  padding: 2.5px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+  letter-spacing: .2px;
+  transition: all .2s ease;
+}
+.recharge-package-tag--highlight {
+  background: rgba(theme.$primary, .08);
+  border: 1px solid rgba(theme.$primary, .18);
+  color: theme.$primary;
+}
+.recharge-package--selected .recharge-package-tag--highlight {
+  background: theme.$primary;
+  border-color: theme.$primary;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(theme.$primary, .25);
+}
+.recharge-package-tag--muted {
+  background: #F4F5F7;
+  border: 1px solid #EBECEF;
+  color: theme.$text-secondary;
+}
+.recharge-package--selected .recharge-package-tag--muted {
+  background: rgba(theme.$primary, .08);
+  border-color: rgba(theme.$primary, .18);
+  color: theme.$primary;
+}
+.recharge-package:active { transform: scale(.98); }
+
+// Usage history states
+.recharge-history-section { margin-top: 28px; margin-bottom: 24px; }
+.recharge-record-card {
+  overflow: hidden;
+  border: 1px solid theme.$border;
+  border-radius: 12px;
+  background: theme.$surface;
+}
+.recharge-record {
+  min-height: 58px;
+  margin: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.recharge-record + .recharge-record { border-top: 1px solid theme.$border; }
+.recharge-record-icon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 7px;
+  background: theme.$primary-soft;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.recharge-record-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.recharge-record-title { @include type.text(card-title); color: theme.$text-primary; }
+.recharge-record-detail { @include type.text(caption); color: theme.$text-secondary; }
+.recharge-record-points { @include type.text(label); flex: none; color: theme.$primary-text; white-space: nowrap; }
+.recharge-record-points--credit { color: theme.$success; }
+.recharge-empty-card {
+  margin-top: 14px;
+  padding: 24px 18px 24px;
+  border-radius: 16px;
+  background: theme.$surface-soft;
+  border: 1px solid theme.$border;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all .2s ease;
+}
+.recharge-empty-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 12px rgba(255, 85, 0, .08));
+}
+.recharge-empty-svg { width: 100%; height: 100%; display: block; }
+.recharge-empty-body { display: flex; flex-direction: column; align-items: center; }
+.recharge-empty-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: theme.$text-primary;
+}
+.recharge-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  width: 100%;
+  height: 96px;
+  padding: 12px 20px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: theme.$surface;
+  border-top: 1px solid theme.$border;
+}
+.recharge-total { min-width: 136px; display: flex; flex-direction: column; flex-shrink: 0; gap: 2px; }
+.recharge-total-label { @include type.text(caption); color: theme.$text-secondary; }
+.recharge-total-price { @include type.text(amount); display: flex; align-items: baseline; gap: 3px; color: theme.$text-primary; white-space: nowrap; }
+.recharge-total-price text { @include type.text(label); color: theme.$text-secondary; }
+.recharge-buy-button { @include buttons.primary; flex: 1; min-width: 0; height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.recharge-safe-bar { position: absolute; bottom: 9px; left: 50%; width: 134px; height: 5px; border-radius: 5px; background: #333; transform: translateX(-50%); }
+
+.recharge-page--weapp .recharge-status,
+.recharge-page--weapp .recharge-capsule,
+.recharge-page--weapp .recharge-safe-bar { display: none; }
+.recharge-page--weapp .recharge-header { top: env(safe-area-inset-top); }
+.recharge-page--weapp .recharge-content { top: calc(env(safe-area-inset-top) + 44px); bottom: calc(96px + env(safe-area-inset-bottom)); }
+.recharge-page--weapp .recharge-footer { bottom: env(safe-area-inset-bottom); }
+@media (prefers-reduced-motion: reduce) {
+  .recharge-package, .recharge-buy-button { transition: none; }
+}

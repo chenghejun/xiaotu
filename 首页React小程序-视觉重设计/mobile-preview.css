@@ -1,0 +1,19 @@
+/* Only the mobile workbench loads these viewport adjustments. */
+.is-mobile-preview .home-page,
+.is-mobile-preview .portrait-page,
+.is-mobile-preview .result-page {
+  min-height: 100vh;
+}
+
+/* Reserve the original header, thumbnail strip and bottom actions on short screens. */
+.is-mobile-preview .portrait-stage {
+  height: min(526.5px, calc(100vh - 287.5px));
+}
+
+.is-mobile-preview .portrait-sample-scroll {
+  top: min(626px, calc(100vh - 188px));
+}
+
+.is-mobile-preview .result-stage {
+  height: min(526.5px, calc(100vh - 216px));
+}

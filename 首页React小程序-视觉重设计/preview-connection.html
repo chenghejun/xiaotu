@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="UTF-8" /><title>本地预览连接检查</title></head>
+  <body>
+    <script>
+      if (location.protocol === 'http:' && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'xiaotu:preview-connection',
+          projectId: 'xiaotu-visual-redesign',
+          token: new URL(location.href).searchParams.get('token')
+        }, '*');
+      }
+    </script>
+  </body>
+</html>

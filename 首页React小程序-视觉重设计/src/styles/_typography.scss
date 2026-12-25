@@ -1,0 +1,33 @@
+@use 'sass:map';
+@use 'sass:list';
+
+// Sizes use the 375px design canvas. Taro compiles them to rpx for WeChat.
+$family: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+$roles: (
+  caption: (12px, 18px, 400),
+  label: (12px, 18px, 500),
+  badge: (12px, 18px, 600),
+  body: (14px, 22px, 400),
+  item: (14px, 22px, 500),
+  card-title: (14px, 22px, 600),
+  button: (14px, 20px, 500),
+  section: (16px, 24px, 600),
+  page: (18px, 26px, 600),
+  primary-action: (16px, 24px, 600),
+  amount: (24px, 32px, 700),
+  quantity: (18px, 26px, 600),
+  balance: (32px, 40px, 700),
+  system: (15px, 18px, 700)
+);
+
+@mixin text($role) {
+  $value: map.get($roles, $role);
+  @if $value == null { @error 'Unknown typography role: #{$role}'; }
+  font-size: list.nth($value, 1);
+  line-height: list.nth($value, 2);
+  font-weight: list.nth($value, 3);
+  letter-spacing: 0;
+  @if $role == amount or $role == quantity or $role == balance {
+    font-variant-numeric: tabular-nums;
+  }
+}

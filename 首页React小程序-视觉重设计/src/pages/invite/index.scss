@@ -1,0 +1,793 @@
+@use '../../styles/theme' as theme;
+@use '../../styles/typography' as type;
+@use '../../styles/buttons' as buttons;
+
+.invite-page {
+  min-height: 100%;
+  padding: 16px 16px 28px;
+  background: theme.$surface-soft;
+}
+
+.invite-page--promotion {
+  padding: 0 0 28px;
+}
+
+.invite-hero {
+  position: relative;
+  min-height: 158px;
+  padding: 16px 16px 42px;
+  background: linear-gradient(180deg, #F8EAE0 0%, #FFF4EC 68%, theme.$surface-soft 100%);
+  overflow: hidden;
+}
+
+.invite-hero-glow {
+  position: absolute;
+  right: -24px;
+  top: 6px;
+  width: 164px;
+  height: 164px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(theme.$primary, .14) 0%, rgba(theme.$primary, 0) 72%);
+  pointer-events: none;
+}
+
+.invite-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 214px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.invite-hero-kicker {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid theme.$primary-border;
+  background: rgba(255, 255, 255, .86);
+  @include type.text(badge);
+  color: theme.$primary-text;
+}
+
+.invite-hero-title {
+  font-size: 22px;
+  line-height: 29px;
+  font-weight: 700;
+  color: theme.$text-primary;
+  white-space: pre-line;
+}
+
+.invite-hero-sub {
+  @include type.text(caption);
+  color: theme.$text-secondary;
+}
+
+.invite-hero-art {
+  position: absolute;
+  right: 8px;
+  bottom: 18px;
+  z-index: 1;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  pointer-events: none;
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+}
+
+.invite-promotion-body {
+  position: relative;
+  z-index: 3;
+  margin-top: -26px;
+  padding: 0 16px;
+}
+
+.invite-card {
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid theme.$border;
+  border-radius: 16px;
+  background: theme.$surface;
+  box-shadow: 0 2px 8px rgba(23, 23, 23, .02);
+}
+
+.invite-card--floating {
+  margin-top: 0;
+  box-shadow: 0 8px 24px rgba(23, 23, 23, .05);
+}
+
+.invite-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #F1F2F4;
+}
+
+.invite-step {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.invite-step-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid theme.$primary-border;
+  background: theme.$primary-soft;
+  color: theme.$primary-text;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &--done {
+    border-color: #CDEBD7;
+    background: #F3FBF6;
+    color: theme.$success;
+  }
+}
+
+.invite-step-label {
+  @include type.text(caption);
+  font-weight: 500;
+  color: theme.$text-body;
+  white-space: nowrap;
+}
+
+.invite-step-line {
+  flex: 1;
+  min-width: 10px;
+  height: 0;
+  border-top: 1.5px dashed theme.$primary-border;
+}
+
+.invite-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.invite-card-title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  @include type.text(section);
+  color: theme.$text-primary;
+}
+
+.invite-card-hint {
+  flex: none;
+  white-space: nowrap;
+  @include type.text(caption);
+  color: theme.$text-secondary;
+}
+
+// Vertically arranged physical coupon cards with die-cut tear notches
+.invite-voucher-stack {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.invite-voucher {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 76px;
+  border: 1px solid theme.$primary-border;
+  border-radius: 12px;
+  background: theme.$surface;
+  box-shadow: 0 2px 8px rgba(23, 23, 23, .02);
+  overflow: hidden;
+
+  &--points {
+    border-color: #CDEBD7;
+    background: theme.$surface;
+
+    .invite-voucher-stub {
+      background: #F3FBF6;
+      border-right-color: #CDEBD7;
+
+      &::before,
+      &::after {
+        border-color: #CDEBD7;
+      }
+    }
+
+    .invite-voucher-amount,
+    .invite-voucher-unit,
+    .invite-voucher-tag {
+      color: #15803D;
+    }
+
+    .invite-voucher-role {
+      border-color: #CDEBD7;
+      background: #F3FBF6;
+      color: #15803D;
+    }
+  }
+
+  &--deduct {
+    border-color: #F3D59B;
+    background: theme.$surface;
+
+    .invite-voucher-stub {
+      background: #FFF8EB;
+      border-right-color: #F3D59B;
+
+      &::before,
+      &::after {
+        border-color: #F3D59B;
+      }
+    }
+
+    .invite-voucher-currency,
+    .invite-voucher-amount,
+    .invite-voucher-tag {
+      color: #9A5800;
+    }
+
+    .invite-voucher-role {
+      border-color: #F3D59B;
+      background: #FFF8EB;
+      color: #9A5800;
+    }
+  }
+}
+
+.invite-voucher-stub {
+  position: relative;
+  width: 82px;
+  flex: none;
+  padding: 12px 6px;
+  border-right: 1.5px dashed theme.$primary-border;
+  background: theme.$primary-soft;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: theme.$surface;
+    border: 1px solid theme.$primary-border;
+  }
+
+  &::before { top: -6px; }
+  &::after { bottom: -6px; }
+}
+
+.invite-voucher-val-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+}
+
+.invite-voucher-currency {
+  @include type.text(label);
+  color: theme.$primary-text;
+}
+
+.invite-voucher-amount {
+  @include type.text(amount);
+  color: theme.$primary-text;
+  font-variant-numeric: tabular-nums;
+}
+
+.invite-voucher-unit {
+  @include type.text(caption);
+  font-weight: 600;
+  color: theme.$primary-text;
+}
+
+.invite-voucher-tag {
+  @include type.text(caption);
+  color: theme.$primary-text;
+  text-align: center;
+}
+
+.invite-voucher-body {
+  min-width: 0;
+  flex: 1;
+  padding: 11px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.invite-voucher-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+
+  &--reverse {
+    justify-content: space-between;
+  }
+}
+
+.invite-voucher-role {
+  flex: none;
+  padding: 1px 6px;
+  border: 1px solid theme.$primary-border;
+  border-radius: 999px;
+  background: theme.$primary-soft;
+  @include type.text(badge);
+  color: theme.$primary-text;
+}
+
+.invite-voucher-title {
+  min-width: 0;
+  flex: 1;
+  @include type.text(card-title);
+  color: theme.$text-primary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.invite-voucher-bonus-row {
+  display: flex;
+  align-items: center;
+  margin-top: 1px;
+}
+
+.invite-voucher-bonus {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #F3FBF6;
+  border: 1px solid #CDEBD7;
+  @include type.text(badge);
+  color: #15803D;
+}
+
+.invite-voucher-note {
+  @include type.text(caption);
+  color: theme.$text-secondary;
+  word-break: break-word;
+}
+
+.invite-page .invite-cta {
+  width: 100%;
+  height: 46px;
+  margin-top: 16px;
+  padding: 0 16px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FF6B24 0%, theme.$primary 100%);
+  color: theme.$on-primary-large;
+  box-shadow: 0 6px 16px rgba(theme.$primary, .26);
+  @include type.text(primary-action);
+
+  &--spaced { margin-top: 18px; }
+}
+
+.invite-record-list {
+  margin-top: 10px;
+}
+
+.invite-record {
+  padding: 12px 0;
+  border-top: 1px solid theme.$border;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &:first-child { border-top: 0; padding-top: 6px; }
+  &:last-child { padding-bottom: 2px; }
+}
+
+.invite-record-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.invite-record-name {
+  @include type.text(card-title);
+  color: theme.$text-primary;
+}
+
+.invite-record-date {
+  @include type.text(caption);
+  color: theme.$text-secondary;
+}
+
+.invite-record-state {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.invite-record-pill {
+  padding: 1px 8px;
+  border: 1px solid #CDEBD7;
+  border-radius: 999px;
+  background: #F3FBF6;
+  @include type.text(badge);
+  color: theme.$success;
+}
+
+.invite-record-state--pending .invite-record-pill {
+  border-color: theme.$border;
+  background: theme.$surface-soft;
+  color: theme.$text-secondary;
+}
+
+.invite-record-state-main {
+  @include type.text(label);
+  color: theme.$success;
+}
+
+.invite-record-state--pending .invite-record-state-main {
+  color: theme.$text-secondary;
+}
+
+.invite-record-state-sub {
+  @include type.text(caption);
+  color: theme.$text-secondary;
+}
+
+.invite-rules {
+  margin-top: 10px;
+  padding: 2px 4px 8px;
+}
+
+.invite-page--promotion .invite-rules {
+  padding: 2px 20px 8px;
+}
+
+.invite-page .invite-rules-toggle {
+  width: 100%;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  @include type.text(label);
+  color: theme.$text-secondary;
+}
+
+.invite-chevron {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .16s ease;
+
+  &--up { transform: rotate(180deg); }
+}
+
+.invite-chevron-icon {
+  width: 7px;
+  height: 7px;
+  border-right: 1.75px solid currentColor;
+  border-bottom: 1.75px solid currentColor;
+  transform: translateY(-1.5px) rotate(45deg);
+}
+
+.invite-rules-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+
+.invite-rule-line {
+  @include type.text(caption);
+  color: theme.$text-secondary;
+}
+
+// ── Friend Received View ────────────────────────────────────
+.invite-hero--received {
+  padding-top: 12px;
+  padding-bottom: 44px;
+}
+
+.invite-hero-copy--received {
+  max-width: 224px;
+  gap: 8px;
+}
+
+.invite-hero-art--received {
+  width: 116px;
+  height: 116px;
+  right: 10px;
+  bottom: 24px;
+}
+
+.friend-sender-pill {
+  align-self: flex-start;
+  padding: 4px 10px 4px 5px;
+  border: 1px solid theme.$primary-border;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .9);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.friend-sender-badge {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  background: theme.$primary;
+  color: theme.$on-primary;
+  font-size: 12px;
+  line-height: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.friend-sender-text {
+  @include type.text(label);
+  color: theme.$text-primary;
+  white-space: nowrap;
+}
+
+.friend-hero-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.friend-hero-lead,
+.friend-hero-gift {
+  font-size: 22px;
+  line-height: 29px;
+  font-weight: 700;
+}
+
+.friend-hero-lead {
+  color: theme.$text-primary;
+}
+
+.friend-hero-gift {
+  color: theme.$primary;
+}
+
+// ── Claimed Result View ─────────────────────────────────────
+.invite-hero--claimed {
+  padding-top: 12px;
+  padding-bottom: 44px;
+}
+
+.invite-hero-copy--claimed {
+  max-width: 232px;
+  gap: 8px;
+}
+
+.claimed-status-pill {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border: 1px solid #CDEBD7;
+  border-radius: 999px;
+  background: #F3FBF6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.claimed-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: theme.$success;
+}
+
+.claimed-status-text {
+  @include type.text(badge);
+  color: #15803D;
+}
+
+.claimed-hero-art-wrap {
+  position: absolute;
+  right: 12px;
+  bottom: 24px;
+  z-index: 1;
+  width: 104px;
+  height: 104px;
+  pointer-events: none;
+}
+
+.invite-hero-art--claimed {
+  position: static;
+  width: 104px;
+  height: 104px;
+}
+
+.claimed-hero-seal {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid theme.$surface;
+  background: theme.$success;
+  box-shadow: 0 4px 10px rgba(theme.$success, .28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.claimed-hero-seal-text {
+  font-size: 14px;
+  line-height: 14px;
+  font-weight: 700;
+  color: theme.$on-primary;
+}
+
+// ── Bottom Share Sheet ──────────────────────────────────────
+.invite-share-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(23, 23, 23, .45);
+  display: flex;
+  align-items: flex-end;
+}
+
+.invite-share-sheet {
+  width: 100%;
+  padding: 12px 16px 26px;
+  border-radius: 16px 16px 0 0;
+  background: theme.$surface-soft;
+}
+
+.custom-shell--weapp .invite-share-sheet {
+  padding-bottom: calc(26px + env(safe-area-inset-bottom));
+}
+
+.wechat-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid theme.$border;
+}
+
+.wechat-picker-title {
+  @include type.text(section);
+  color: theme.$text-primary;
+}
+
+.invite-share-sheet .wechat-picker-close {
+  width: auto;
+  flex: none;
+  padding: 0;
+  background: transparent;
+  @include type.text(body);
+  color: theme.$text-secondary;
+
+  &::after {
+    content: none;
+    border: 0;
+  }
+}
+
+.wechat-card-preview {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid theme.$border;
+  border-radius: 10px;
+  background: theme.$surface;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wechat-card-thumb {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 8px;
+}
+
+.wechat-card-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wechat-card-brand {
+  @include type.text(caption);
+  color: theme.$text-secondary;
+}
+
+.wechat-card-title {
+  @include type.text(card-title);
+  color: theme.$text-primary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wechat-picker-section {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  @include type.text(caption);
+  color: theme.$text-secondary;
+}
+
+.wechat-friend-list {
+  border-radius: 12px;
+  background: theme.$surface;
+  border: 1px solid theme.$border;
+  overflow: hidden;
+}
+
+.wechat-friend-row {
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+
+  & + & {
+    border-top: 1px solid #F1F2F4;
+  }
+}
+
+.wechat-friend-avatar {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 8px;
+  background: theme.$primary-soft;
+  color: theme.$primary-text;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @include type.text(card-title);
+}
+
+.wechat-friend-name {
+  min-width: 0;
+  flex: 1;
+  @include type.text(item);
+  color: theme.$text-primary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wechat-friend-send {
+  flex: none;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: #F3FBF6;
+  border: 1px solid #CDEBD7;
+  @include type.text(badge);
+  color: #15803D;
+}

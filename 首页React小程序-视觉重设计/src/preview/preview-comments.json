@@ -1,0 +1,838 @@
+{
+  "schemaVersion": 1,
+  "projectId": "xiaotu-visual-redesign",
+  "comments": [
+    {
+      "id": "d40b4716-b487-4148-84f8-49ce5d4d5cee",
+      "pageId": "products",
+      "pageLabel": "商品",
+      "body": "商品页面，使用当前小程序的页面",
+      "createdAt": "2026-10-30T08:59:34.280Z",
+      "updatedAt": "2026-10-30T08:59:34.280Z",
+      "anchor": {
+        "elementId": "layout-0-0-6-0-1-3-2",
+        "rx": 0.7716535433070866,
+        "ry": 0.4230769230769231,
+        "area": "content",
+        "x": 0.888,
+        "y": 475
+      }
+    },
+    {
+      "id": "882cbd63-1a4f-4be6-81e9-cf49c57e24aa",
+      "pageId": "my-customizations",
+      "pageLabel": "我的定制",
+      "body": "新增分类",
+      "createdAt": "2026-10-30T08:59:57.476Z",
+      "updatedAt": "2026-10-30T08:59:57.476Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-2",
+        "rx": 0.9724770642201835,
+        "ry": 0.6875,
+        "area": "content",
+        "x": 0.9493333333333334,
+        "y": 118
+      }
+    },
+    {
+      "id": "d174a8ea-fe7b-4cae-b7a5-6065f57342b3",
+      "pageId": "one-click-customize",
+      "pageLabel": "一键定制",
+      "body": "点击以后，添加跟当前小程序一样",
+      "createdAt": "2026-10-30T09:00:20.166Z",
+      "updatedAt": "2026-10-30T09:00:20.166Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-0-0-1",
+        "rx": 0.7508771929824561,
+        "ry": 0.4,
+        "area": "content",
+        "x": 0.35733333333333334,
+        "y": 202
+      }
+    },
+    {
+      "id": "a298f3ef-0719-4256-87d4-37c1a24ea788",
+      "pageId": "one-click-customize",
+      "pageLabel": "一键定制",
+      "body": "点击以后，添加跟当前小程序一样",
+      "createdAt": "2026-10-30T09:00:33.618Z",
+      "updatedAt": "2026-10-30T09:00:45.534Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-0-1-1",
+        "rx": 0.15789473684210525,
+        "ry": 0.3017543859649123,
+        "x": 0.608,
+        "y": 188,
+        "area": "content"
+      }
+    },
+    {
+      "id": "eab0b5e6-d059-44af-949f-7b7e9fa2e730",
+      "pageId": "one-click-customize",
+      "pageLabel": "一键定制",
+      "body": "信息填写完成以后，显示为主题色",
+      "createdAt": "2026-10-30T09:01:00.033Z",
+      "updatedAt": "2026-10-30T09:01:00.033Z",
+      "anchor": {
+        "elementId": "layout-0-0-3-0-0",
+        "rx": 0.8309037900874635,
+        "ry": 0.3333333333333333,
+        "area": "viewport",
+        "x": 0.8026666666666666,
+        "y": 748
+      }
+    },
+    {
+      "id": "327f7358-4a7f-4cfa-8d24-3033ab82accc",
+      "pageId": "purchase-points",
+      "pageLabel": "购买积分弹框",
+      "body": "写真判断没有禾苗，显示这个页面",
+      "createdAt": "2026-10-30T09:01:24.237Z",
+      "updatedAt": "2026-10-30T09:01:24.237Z",
+      "anchor": {
+        "elementId": "layout-0-0-1-0",
+        "rx": 0.5626822157434402,
+        "ry": 0.045454545454545456,
+        "area": "viewport",
+        "x": 0.5573333333333333,
+        "y": 272
+      }
+    },
+    {
+      "id": "d3b91203-01ea-47c0-b7ef-c5eb3b8fabf0",
+      "pageId": "purchase-points",
+      "pageLabel": "购买积分弹框",
+      "body": "默认选中中间",
+      "createdAt": "2026-10-30T09:01:52.972Z",
+      "updatedAt": "2026-10-30T09:01:52.972Z",
+      "anchor": {
+        "elementId": "layout-0-0-1-0",
+        "rx": 0.6180758017492711,
+        "ry": 0.29797979797979796,
+        "area": "viewport",
+        "x": 0.608,
+        "y": 347
+      }
+    },
+    {
+      "id": "8bb5b2e7-ddfe-4052-8581-54c1e2b063c0",
+      "pageId": "profile",
+      "pageLabel": "我的",
+      "body": "去掉我的优惠券",
+      "createdAt": "2026-10-30T09:02:10.427Z",
+      "updatedAt": "2026-10-30T09:02:10.427Z",
+      "anchor": {
+        "elementId": "layout-0-0-7-0-4-1",
+        "rx": 0.5819935691318328,
+        "ry": 0,
+        "area": "content",
+        "x": 0.568,
+        "y": 713
+      }
+    },
+    {
+      "id": "bc7c7536-9e5f-45fb-8263-54313a124a5a",
+      "pageId": "recharge",
+      "pageLabel": "禾苗充值",
+      "body": "默认选中中间",
+      "createdAt": "2026-10-30T09:02:38.076Z",
+      "updatedAt": "2026-10-30T09:02:38.076Z",
+      "anchor": {
+        "elementId": "layout-1-0-2-1-1-1",
+        "rx": 0.8788740003500202,
+        "ry": 0.08230501093681296,
+        "area": "content",
+        "x": 0.6053333333333333,
+        "y": 347
+      }
+    },
+    {
+      "id": "ffb1f119-b58a-4461-9052-9cc6dd1379a8",
+      "pageId": "templates",
+      "pageLabel": "写真模板",
+      "body": "显示套图，显示排在前面的6个套图，超过6个，可以进入详情页面查看",
+      "createdAt": "2026-11-03T02:44:20.359Z",
+      "updatedAt": "2026-11-03T02:44:20.359Z",
+      "anchor": {
+        "elementId": "template-section-1",
+        "rx": 0.24,
+        "ry": 0.040132669983416254,
+        "area": "content",
+        "x": 0.24,
+        "y": 394
+      }
+    },
+    {
+      "id": "e9e9897a-93c8-4899-9319-91114bc47713",
+      "pageId": "templates",
+      "pageLabel": "写真模板",
+      "body": "显示套图，显示排在前面的6个套图，超过6个，可以进入详情页面查看",
+      "createdAt": "2026-11-03T02:44:34.427Z",
+      "updatedAt": "2026-11-03T02:44:34.427Z",
+      "anchor": {
+        "elementId": "template-section-2",
+        "rx": 0.232,
+        "ry": 0.03781094527363184,
+        "area": "content",
+        "x": 0.232,
+        "y": 698
+      }
+    },
+    {
+      "id": "ae44863e-b80a-446c-b854-e783f5f26c69",
+      "pageId": "templates",
+      "pageLabel": "写真模板",
+      "body": "1、新增主题\n2、显示套图，显示排在前面的6个套图，超过6个，可以进入详情页面查看",
+      "createdAt": "2026-11-03T02:44:47.199Z",
+      "updatedAt": "2026-11-03T02:44:47.199Z",
+      "anchor": {
+        "elementId": "template-section-3",
+        "rx": 0.248,
+        "ry": 0.049640685461580986,
+        "area": "content",
+        "x": 0.248,
+        "y": 1006
+      }
+    },
+    {
+      "id": "38672926-1ce2-4231-8013-08777522da23",
+      "pageId": "templates",
+      "pageLabel": "写真模板",
+      "body": "1、此板块：把网站上的证件照、萌娃特效、特效大片搬到这个界面\n2、新增孕妇写真（网站也需要同步加，分批加）",
+      "createdAt": "2026-11-03T02:48:39.320Z",
+      "updatedAt": "2026-11-03T02:49:58.289Z",
+      "anchor": {
+        "elementId": "layout-0-0-4-1",
+        "rx": 0.20533333333333334,
+        "ry": 0.4772727272727273,
+        "x": 0.20533333333333334,
+        "y": 65,
+        "area": "viewport"
+      }
+    },
+    {
+      "id": "61ffcd73-32a4-4a48-9e11-18e6676ed9d2",
+      "pageId": "templates",
+      "pageLabel": "写真模板",
+      "body": "点击套系，则进入定制写真界面（套系详情）",
+      "createdAt": "2026-11-03T02:50:48.792Z",
+      "updatedAt": "2026-11-03T02:51:47.520Z",
+      "anchor": {
+        "elementId": "template-1-0",
+        "rx": 0.7317073170731707,
+        "ry": 0.789619203217293,
+        "x": 0.3626666666666667,
+        "y": 613,
+        "area": "content"
+      }
+    },
+    {
+      "id": "d51bc002-a052-46e5-8892-f9c67ddaae62",
+      "pageId": "templates",
+      "pageLabel": "写真模板",
+      "body": "点击，进入该主题详情，显示全部套系",
+      "createdAt": "2026-11-03T02:52:22.401Z",
+      "updatedAt": "2026-11-03T02:52:22.401Z",
+      "anchor": {
+        "elementId": "template-section-1",
+        "rx": 0.872,
+        "ry": 0.033056937534549476,
+        "area": "content",
+        "x": 0.872,
+        "y": 392
+      }
+    },
+    {
+      "id": "7250c734-895e-4e11-8a02-40f0e25c20f1",
+      "pageId": "portrait-category",
+      "pageLabel": "写真分类详情",
+      "body": "筛选套系，和网页端的筛选同步，同时，证件照就只是筛选单张内容",
+      "createdAt": "2026-11-03T03:03:05.706Z",
+      "updatedAt": "2026-11-03T03:03:05.706Z",
+      "anchor": {
+        "elementId": "layout-0-0-1-1",
+        "rx": 0.7329842931937173,
+        "ry": 0.627906976744186,
+        "area": "viewport",
+        "x": 0.6186666666666667,
+        "y": 71
+      }
+    },
+    {
+      "id": "b01b82b5-9b04-4ba9-8674-8b4274d0c4b0",
+      "pageId": "recharge-history",
+      "pageLabel": "禾苗充值（有记录）",
+      "body": "需要分页：一次加载30条信息",
+      "createdAt": "2026-11-03T03:16:08.269Z",
+      "updatedAt": "2026-11-03T03:16:08.269Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-2-0",
+        "rx": 0.34626865671641793,
+        "ry": 0.75,
+        "area": "content",
+        "x": 0.3626666666666667,
+        "y": 515
+      }
+    },
+    {
+      "id": "df254a4a-92ce-4fe6-988f-fa9fb79d85f0",
+      "pageId": "channel-promotion",
+      "pageLabel": "渠道中心 · 推广",
+      "body": "点击以后，则打开分享给好友的页面，可以把小程序分享给好友",
+      "createdAt": "2026-12-01T05:47:26.130Z",
+      "updatedAt": "2026-12-01T05:47:26.130Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-3-2",
+        "rx": 0.8900736718499038,
+        "ry": 0.3242097809059891,
+        "area": "content",
+        "x": 0.8182302505645995,
+        "y": 568.4000015258789
+      }
+    },
+    {
+      "id": "8d30a843-6bc7-496e-b1be-06d796c34b0d",
+      "pageId": "channel-promotion",
+      "pageLabel": "渠道中心 · 推广",
+      "body": "点击以后，则下载该渠道的小程序二维码",
+      "createdAt": "2026-12-01T05:47:52.860Z",
+      "updatedAt": "2026-12-01T05:47:52.860Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-3-3-1",
+        "rx": 0.553115430867127,
+        "ry": 0.15714300246465773,
+        "area": "content",
+        "x": 0.6449893180346356,
+        "y": 637.4000015258789
+      }
+    },
+    {
+      "id": "24d4375a-27cc-4d56-b8ad-ff21ef420a6c",
+      "pageId": "channel-promotion",
+      "pageLabel": "渠道中心 · 推广",
+      "body": "复制该渠道小程序首页的链接",
+      "createdAt": "2026-12-01T05:48:18.449Z",
+      "updatedAt": "2026-12-01T05:48:18.449Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-3-4",
+        "rx": 0.9699418370852497,
+        "ry": 0.5162594102648694,
+        "area": "content",
+        "x": 0.8875266235765852,
+        "y": 756.4000015258789
+      }
+    },
+    {
+      "id": "c55d054d-591b-4391-8289-e9cd33651a4c",
+      "pageId": "channel-channels",
+      "pageLabel": "渠道中心 · 渠道",
+      "body": "如果是二级渠道，则没有此按钮，底部三个按钮平均分布",
+      "createdAt": "2026-12-01T05:49:08.916Z",
+      "updatedAt": "2026-12-01T05:49:08.916Z",
+      "anchor": {
+        "elementId": "layout-0-0-3-1",
+        "rx": 0.7413690657842726,
+        "ry": 0.36666615804036456,
+        "area": "viewport",
+        "x": 0.4371001989986786,
+        "y": 761
+      }
+    },
+    {
+      "id": "ab1de8b0-159b-437b-bd88-d0f64f2c3a75",
+      "pageId": "channel-channels",
+      "pageLabel": "渠道中心 · 渠道",
+      "body": "点击，则下载该渠道的小程序二维码",
+      "createdAt": "2026-12-01T05:51:13.441Z",
+      "updatedAt": "2026-12-01T05:51:13.441Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-1-0-1",
+        "rx": 0.9355567908242823,
+        "ry": 0.4588172447581797,
+        "area": "content",
+        "x": 0.8901918686924308,
+        "y": 208
+      }
+    },
+    {
+      "id": "3cb47da1-fe16-42fa-b877-175123c0d4da",
+      "pageId": "channel-channels",
+      "pageLabel": "渠道中心 · 渠道",
+      "body": "显示该一级渠道下面的二级渠道的数据",
+      "createdAt": "2026-12-01T05:52:16.729Z",
+      "updatedAt": "2026-12-01T05:52:16.729Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-0-0",
+        "rx": 0.3320699697333244,
+        "ry": 0.5,
+        "area": "content",
+        "x": 0.3464818650599282,
+        "y": 119
+      }
+    },
+    {
+      "id": "837cbf32-5a88-4e2e-89aa-27e35657c8ba",
+      "pageId": "channel-flow-register",
+      "pageLabel": "渠道流水 · 注册",
+      "body": "总的注册人数：自己的渠道和二级的渠道",
+      "createdAt": "2026-12-01T05:52:37.804Z",
+      "updatedAt": "2026-12-01T05:52:37.804Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-1",
+        "rx": 0.18906666666269303,
+        "ry": 0.5,
+        "area": "content",
+        "x": 0.18923240322503768,
+        "y": 163
+      }
+    },
+    {
+      "id": "9746b6ce-326c-4982-a26a-7860dd0df4cf",
+      "pageId": "channel-flow-register",
+      "pageLabel": "渠道流水 · 注册",
+      "body": "第一个显示自己的渠道",
+      "createdAt": "2026-12-01T05:52:45.425Z",
+      "updatedAt": "2026-12-01T05:53:00.151Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-2-0-0",
+        "rx": 0.27270065039807384,
+        "ry": 0.34999995761447483,
+        "x": 0.29317696274301613,
+        "y": 218,
+        "area": "content"
+      }
+    },
+    {
+      "id": "29216f5f-b6df-4c11-9fb6-539d07a22dfc",
+      "pageId": "channel-flow-register",
+      "pageLabel": "渠道流水 · 注册",
+      "body": "1、每个渠道，都只显示最新的2条数据，其他数据需要收起来。数据根据时间倒序排列，最新的，显示在最前面",
+      "createdAt": "2026-12-01T05:56:45.954Z",
+      "updatedAt": "2026-12-01T05:57:29.268Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-2-0-1-0-0",
+        "rx": 0.1974789905605598,
+        "ry": 0.42727244984019885,
+        "x": 0.2505330408894865,
+        "y": 291,
+        "area": "content"
+      }
+    },
+    {
+      "id": "99a9fd6c-061f-4f52-8194-a88bbbe71109",
+      "pageId": "channel-flow-register",
+      "pageLabel": "渠道流水 · 注册",
+      "body": "第二个，显示渠道数据",
+      "createdAt": "2026-12-01T05:56:59.856Z",
+      "updatedAt": "2026-12-01T05:56:59.856Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-2-1-0",
+        "rx": 0.2932044586146682,
+        "ry": 0.37222205268012154,
+        "area": "content",
+        "x": 0.31183367855393535,
+        "y": 458
+      }
+    },
+    {
+      "id": "0231062f-1139-4ba5-a642-0f038edb709a",
+      "pageId": "channel-flow-register",
+      "pageLabel": "渠道流水 · 注册",
+      "body": "显示该渠道的总数据",
+      "createdAt": "2026-12-01T05:57:41.908Z",
+      "updatedAt": "2026-12-01T05:57:41.908Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-2-0-0-1",
+        "rx": 0.6467262147781551,
+        "ry": 0.05454531582919034,
+        "area": "content",
+        "x": 0.8582089273022836,
+        "y": 219
+      }
+    },
+    {
+      "id": "78c7fa85-6002-45cc-83fd-fe915709705f",
+      "pageId": "channel-flow-register",
+      "pageLabel": "渠道流水 · 注册",
+      "body": "显示用户id，不显示用户手机号",
+      "createdAt": "2026-12-01T05:57:54.173Z",
+      "updatedAt": "2026-12-01T05:57:54.173Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-2-0-1-1-0",
+        "rx": 0.16839043148640828,
+        "ry": 0.5909090909090909,
+        "area": "content",
+        "x": 0.2265458348468761,
+        "y": 349
+      }
+    },
+    {
+      "id": "0a4e336a-db42-4d05-b1e8-0b01201ea4f3",
+      "pageId": "channel-flow-recharge",
+      "pageLabel": "渠道流水 · 充值禾苗",
+      "body": "显示总数据",
+      "createdAt": "2026-12-01T05:58:15.768Z",
+      "updatedAt": "2026-12-01T05:58:15.768Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-1",
+        "rx": 0.27706666666269303,
+        "ry": 0.5172413793103449,
+        "area": "content",
+        "x": 0.2771854920479425,
+        "y": 164
+      }
+    },
+    {
+      "id": "5c08f560-a80a-4537-ab38-42ea9cd4ad45",
+      "pageId": "channel-flow-recharge",
+      "pageLabel": "渠道流水 · 充值禾苗",
+      "body": "现在自己的渠道数据",
+      "createdAt": "2026-12-01T05:58:38.807Z",
+      "updatedAt": "2026-12-01T05:58:38.807Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-2-0-0",
+        "rx": 0.2697715349385604,
+        "ry": 0.29444440205891925,
+        "area": "content",
+        "x": 0.29051171762717054,
+        "y": 214
+      }
+    },
+    {
+      "id": "3bf193d0-1949-435f-abf9-b8bed0ef4fb0",
+      "pageId": "channel-flow-purchase",
+      "pageLabel": "渠道流水 · 商品购买",
+      "body": "显示商品名称",
+      "createdAt": "2026-12-01T05:58:59.027Z",
+      "updatedAt": "2026-12-01T05:58:59.027Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-2-0-1-0-0",
+        "rx": 0.22333548751536111,
+        "ry": 0.5181815407492898,
+        "area": "content",
+        "x": 0.27185500181625133,
+        "y": 287
+      }
+    },
+    {
+      "id": "49e8fbe8-a9d5-4e5f-a584-492971167846",
+      "pageId": "channel-flow-purchase",
+      "pageLabel": "渠道流水 · 商品购买",
+      "body": "显示订单状态",
+      "createdAt": "2026-12-01T05:59:09.916Z",
+      "updatedAt": "2026-12-01T05:59:09.916Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-2-0-1",
+        "rx": 0.9610427833837416,
+        "ry": 0.25757564170941827,
+        "area": "content",
+        "x": 0.9195095649667324,
+        "y": 309
+      }
+    },
+    {
+      "id": "da28708a-a131-4e8d-ba3f-9e7af83f46fe",
+      "pageId": "channel-flow-purchase",
+      "pageLabel": "渠道流水 · 商品购买",
+      "body": "显示用户id",
+      "createdAt": "2026-12-01T05:59:17.154Z",
+      "updatedAt": "2026-12-01T05:59:17.154Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-2-0-1",
+        "rx": 0.1467486856389942,
+        "ry": 0.26340314732964976,
+        "area": "content",
+        "x": 0.17857142276165527,
+        "y": 310
+      }
+    },
+    {
+      "id": "ccaa4e5a-9729-4bcc-92bf-49f9c9f419a7",
+      "pageId": "v13-profile",
+      "pageLabel": "我的 · 邀请入口",
+      "body": "新增邀请有礼",
+      "createdAt": "2026-12-25T03:24:37.167Z",
+      "updatedAt": "2026-12-25T03:24:37.167Z",
+      "anchor": {
+        "elementId": "layout-0-0-8-0-1-1",
+        "rx": 0.6952603144121796,
+        "ry": 0.24261589013837434,
+        "area": "content",
+        "x": 0.8208954956804452,
+        "y": 222
+      }
+    },
+    {
+      "id": "a431e087-3890-4c1d-abf4-2f6c1aeaf8f7",
+      "pageId": "v13-profile",
+      "pageLabel": "我的 · 邀请入口",
+      "body": "新增优惠券页面",
+      "createdAt": "2026-12-25T03:24:47.374Z",
+      "updatedAt": "2026-12-25T03:24:47.374Z",
+      "anchor": {
+        "elementId": "layout-0-0-8-0-2",
+        "rx": 0.7470130116702651,
+        "ry": 0.5139259999207401,
+        "area": "content",
+        "x": 0.7249466715100036,
+        "y": 342
+      }
+    },
+    {
+      "id": "f3becd78-2128-484f-a6b2-4afc43c7723d",
+      "pageId": "invite-home",
+      "pageLabel": "邀请有礼 · 首页",
+      "body": "显示的是后台配置的内容：1、满减券、抵扣券、禾苗",
+      "createdAt": "2026-12-25T03:33:26.845Z",
+      "updatedAt": "2026-12-25T03:33:26.845Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-0-1-0-1-0",
+        "rx": 0.28474466778301427,
+        "ry": 0.49166615804036456,
+        "area": "content",
+        "x": 0.3224946590173178,
+        "y": 313
+      }
+    },
+    {
+      "id": "c83168c6-bc38-4f17-a05b-7aedcf8850e9",
+      "pageId": "invite-home",
+      "pageLabel": "邀请有礼 · 首页",
+      "body": "显示：1、满减券需要显示满减金额\n2、券名称：满减券\n3、显示使用有效期",
+      "createdAt": "2026-12-25T04:57:04.789Z",
+      "updatedAt": "2026-12-25T05:00:08.612Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-0-1-0-2-0-1-0-1",
+        "rx": 0.9023154826475435,
+        "ry": 0.2727272727272727,
+        "x": 0.8475479468389012,
+        "y": 360,
+        "area": "content"
+      }
+    },
+    {
+      "id": "a2bc7942-8749-4ced-9556-9462b9178235",
+      "pageId": "invite-home",
+      "pageLabel": "邀请有礼 · 首页",
+      "body": "点击以后，则打开微信的分享好友内容",
+      "createdAt": "2026-12-25T04:59:02.094Z",
+      "updatedAt": "2026-12-25T04:59:02.094Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-0-1-0-3",
+        "rx": 0.7113768675372363,
+        "ry": 0.4521736476732337,
+        "area": "content",
+        "x": 0.6743070143089371,
+        "y": 626.7999992370605
+      }
+    },
+    {
+      "id": "1a4ddb62-420b-442f-8998-eda0db51b18e",
+      "pageId": "invite-home",
+      "pageLabel": "邀请有礼 · 首页",
+      "body": "1、若没有邀请记录，则不显示\n2、显示注册成功的记录，则显示用户昵称、注册时间\n3、只邀请，没有注册的，不显示\n4、不需要进行分页",
+      "createdAt": "2026-12-25T05:01:15.506Z",
+      "updatedAt": "2026-12-25T05:07:15.275Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-0-1-1-0-0",
+        "rx": 0.34766620484584587,
+        "ry": 0.5499992370605469,
+        "x": 0.31449892366978094,
+        "y": 740.7999877929688,
+        "area": "content"
+      }
+    },
+    {
+      "id": "e4338a7c-cc78-4e0e-a3ac-80c2b25b2802",
+      "pageId": "invite-received",
+      "pageLabel": "好友接收邀请",
+      "body": "1、这个页面显示点击邀请奖励的落地页\n2、显示邀请人的头像和昵称",
+      "createdAt": "2026-12-25T05:08:21.627Z",
+      "updatedAt": "2026-12-25T05:09:24.809Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-0-0-1-0",
+        "rx": 0.9776714176039207,
+        "ry": 0.4746835385735,
+        "x": 0.5330490231691203,
+        "y": 115,
+        "area": "content"
+      }
+    },
+    {
+      "id": "8f5c6aad-31fe-44a1-852c-3ff400923562",
+      "pageId": "invite-received",
+      "pageLabel": "好友接收邀请",
+      "body": "1、根据后台的配置的邀请礼物，进行显示，分为3种类型显示：抵扣券、满减券、禾苗",
+      "createdAt": "2026-12-25T05:11:27.308Z",
+      "updatedAt": "2026-12-25T05:11:27.308Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-0-1-0-0-0",
+        "rx": 0.4204912767957213,
+        "ry": 0.17499987284342447,
+        "area": "content",
+        "x": 0.434434953882833,
+        "y": 241
+      }
+    },
+    {
+      "id": "ac3b253d-6d0a-4986-8650-19506a4ff7e0",
+      "pageId": "invite-received",
+      "pageLabel": "好友接收邀请",
+      "body": "点击，则打开登录界面，登录成功以后，则进入领取成功页面，并且邀请人也同时获得同样的奖励",
+      "createdAt": "2026-12-25T05:18:01.701Z",
+      "updatedAt": "2026-12-25T05:18:01.701Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-0-1-0-2",
+        "rx": 0.898836470459546,
+        "ry": 0.3999992038892663,
+        "area": "content",
+        "x": 0.828891231027982,
+        "y": 560
+      }
+    },
+    {
+      "id": "ac4c3782-135f-434f-ac19-ae321b8972a9",
+      "pageId": "invite-claimed",
+      "pageLabel": "奖励领取成功",
+      "body": "1、显示奖励内容；\n2、优惠券则放入优惠券页面\n3、若有禾苗，则禾苗数量增加",
+      "createdAt": "2026-12-25T05:21:41.155Z",
+      "updatedAt": "2026-12-25T05:21:41.155Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-0-1-0-0-0",
+        "rx": 0.45027622080394303,
+        "ry": 0.6499996185302734,
+        "area": "content",
+        "x": 0.3917910320293034,
+        "y": 270
+      }
+    },
+    {
+      "id": "f682ff9a-5849-4c36-95b9-635c2ce94769",
+      "pageId": "invite-claimed",
+      "pageLabel": "奖励领取成功",
+      "body": "点击，则进入到首页",
+      "createdAt": "2026-12-25T05:22:05.312Z",
+      "updatedAt": "2026-12-25T05:22:05.312Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-0-1-0-2",
+        "rx": 0.8665158492660443,
+        "ry": 0.4782608695652174,
+        "area": "content",
+        "x": 0.802238779869526,
+        "y": 476
+      }
+    },
+    {
+      "id": "388d18cb-a83d-44fb-8e54-914606d6cd3c",
+      "pageId": "my-coupons",
+      "pageLabel": "我的优惠券",
+      "body": "满减券和抵扣券，在购买商品的时候，默认进行使用",
+      "createdAt": "2026-12-25T05:25:18.487Z",
+      "updatedAt": "2026-12-25T05:25:18.487Z",
+      "anchor": {
+        "elementId": "layout-0-0-2-0-1-1-0-1-1-0-0-1",
+        "rx": 0.47993303484285615,
+        "ry": 0.3999994451349432,
+        "area": "content",
+        "x": 0.6743070143089371,
+        "y": 363
+      }
+    },
+    {
+      "id": "7ab21c94-884f-4423-8ebe-e761df94ad37",
+      "pageId": "admin-overview",
+      "pageLabel": "后台 · 数据概览",
+      "body": "显示邀请的用户，注册成功的数量",
+      "createdAt": "2026-12-25T05:36:46.033Z",
+      "updatedAt": "2026-12-25T05:42:49.917Z",
+      "anchor": {
+        "elementId": "layout-0-1-1-1-0-0",
+        "rx": 0.36746929281548907,
+        "ry": 0.8444442749023438,
+        "area": "content",
+        "x": 0.29375,
+        "y": 158
+      }
+    },
+    {
+      "id": "2b44d926-c01d-443b-aa2d-7e29d0d25d00",
+      "pageId": "admin-overview",
+      "pageLabel": "后台 · 数据概览",
+      "body": "显示，通过邀请，注册的用户数",
+      "createdAt": "2026-12-25T05:37:12.374Z",
+      "updatedAt": "2026-12-25T05:37:12.374Z",
+      "anchor": {
+        "elementId": "layout-0-1-1-1-1-0",
+        "rx": 0.31149576004573387,
+        "ry": 0.566666497124566,
+        "area": "content",
+        "x": 0.54453125,
+        "y": 153
+      }
+    },
+    {
+      "id": "c8071087-cda4-4bff-9f0c-b2db8abdbf1e",
+      "pageId": "admin-overview",
+      "pageLabel": "后台 · 数据概览",
+      "body": "显示，邀请者或者被邀请的人，获得了优惠券或者禾苗，被使用的数量",
+      "createdAt": "2026-12-25T05:52:40.625Z",
+      "updatedAt": "2026-12-25T05:52:40.625Z",
+      "anchor": {
+        "elementId": "layout-0-1-1-1-2-1-0-0",
+        "rx": 0.5065180248561588,
+        "ry": 0.8153844980093149,
+        "area": "content",
+        "x": 0.7890625,
+        "y": 186
+      }
+    },
+    {
+      "id": "156251a8-1c18-417c-90d9-8343ac001f1a",
+      "pageId": "admin-overview",
+      "pageLabel": "后台 · 数据概览",
+      "body": "显示每一次活动的数据：1、去邀请的人数（点击去邀请的人数）、成功邀请（注册的用户）、已经发放的数量（单张优惠券算一份，禾苗算一份）；已使用/消耗的优惠券数量和禾苗的数量",
+      "createdAt": "2026-12-25T05:58:44.592Z",
+      "updatedAt": "2026-12-25T05:58:44.592Z",
+      "anchor": {
+        "elementId": "layout-0-1-1-2-1-0-0-0-4",
+        "rx": 0.8139284031397881,
+        "ry": 0.6406251334895637,
+        "area": "content",
+        "x": 0.83671875,
+        "y": 325
+      }
+    },
+    {
+      "id": "7a7156f3-9d2e-4fc1-92b0-2c697807861b",
+      "pageId": "admin-invite-settings",
+      "pageLabel": "后台 · 活动设置",
+      "body": "1、在这个时间段显示这个奖励设置；\n默认所有时间都设置了奖励类型",
+      "createdAt": "2026-12-25T06:04:05.060Z",
+      "updatedAt": "2026-12-25T06:04:43.165Z",
+      "anchor": {
+        "elementId": "layout-0-1-2-2-0-1-2-0",
+        "rx": 0.27264989017696173,
+        "ry": 0.4666663275824653,
+        "area": "content",
+        "x": 0.31328125,
+        "y": 318
+      }
+    },
+    {
+      "id": "6837d482-9d43-4274-8258-40a31bb22ad7",
+      "pageId": "admin-invite-settings",
+      "pageLabel": "后台 · 活动设置",
+      "body": "现在在小程序前端的活动规则",
+      "createdAt": "2026-12-25T06:05:05.567Z",
+      "updatedAt": "2026-12-25T06:05:05.567Z",
+      "anchor": {
+        "elementId": "layout-0-1-2-2-0-1-4-0",
+        "rx": 0.0648998122965203,
+        "ry": 0.4666663275824653,
+        "area": "content",
+        "x": 0.26171875,
+        "y": 394
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="#3F3F46" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>分享</title>
+  <path d="M 7.5 9.25 L 5.75 9.25 C 4.92 9.25 4.25 9.92 4.25 10.75 L 4.25 18.75 C 4.25 19.85 5.15 20.75 6.25 20.75 L 17.75 20.75 C 18.85 20.75 19.75 19.85 19.75 18.75 L 19.75 10.75 C 19.75 9.92 19.08 9.25 18.25 9.25 L 16.5 9.25" />
+  <path d="M 12.0 14.5 L 12.0 3.25" />
+  <path d="M 8.25 7.0 L 12.0 3.25 L 15.75 7.0" />
+</svg>

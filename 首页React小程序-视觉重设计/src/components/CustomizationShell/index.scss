@@ -1,0 +1,42 @@
+@use '../../styles/theme' as theme;
+@use '../../styles/typography' as type;
+
+.custom-shell { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 375px; height: 100vh; margin: 0 auto; padding-bottom: 20px; overflow: hidden; color: theme.$text-primary; background: theme.$page; font-family: type.$family; }
+.custom-shell--with-footer { padding-bottom: 0; }
+.custom-shell button { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font-family: inherit; line-height: normal; }
+.custom-shell button::after { border: 0; }
+.custom-shell button:focus-visible { outline: 2px solid theme.$primary; outline-offset: 3px; }
+.custom-shell-status { flex: none; height: 44px; padding: 15px 19px 0 35px; display: flex; align-items: center; justify-content: space-between; background: theme.$surface; }
+.custom-shell-status > text { @include type.text(system); }
+.custom-shell-system-icons { display: flex; gap: 6px; align-items: center; height: 14px; }
+.custom-shell-signal { display: flex; align-items: flex-end; gap: 2px; width: 17px; height: 12px; }
+.custom-shell-signal > view { width: 3px; height: 5px; border-radius: 1px; background: theme.$text-primary; }
+.custom-shell-signal > view:nth-child(2) { height: 7px; }
+.custom-shell-signal > view:nth-child(3) { height: 10px; }
+.custom-shell-signal > view:nth-child(4) { height: 12px; }
+.custom-shell-wifi { position: relative; width: 15px; height: 11px; border: 2px solid theme.$text-primary; border-color: theme.$text-primary transparent transparent; border-radius: 50%; }
+.custom-shell-wifi::after { content: ''; position: absolute; top: 4px; left: 4px; width: 3px; height: 3px; border-radius: 50%; background: theme.$text-primary; }
+.custom-shell-battery { width: 22px; height: 11px; padding: 1px; border: 1px solid theme.$border-strong; border-radius: 3px; }
+.custom-shell-battery > view { width: 17px; height: 7px; border-radius: 1px; background: theme.$text-primary; }
+.custom-shell-header { position: relative; z-index: 3; flex: none; height: 44px; background: theme.$surface; }
+.custom-shell-back { position: absolute; top: 0; left: 10px; display: flex; align-items: center; justify-content: center; width: 32px; height: 44px; }
+.custom-shell-back > view { width: 11px; height: 11px; border-left: 2px solid theme.$text-primary; border-bottom: 2px solid theme.$text-primary; transform: rotate(45deg); }
+.custom-shell-heading { position: absolute; inset: 0 92px; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.custom-shell-heading > text { @include type.text(page); white-space: nowrap; }
+.custom-shell-heading--project { left: 50px; right: 96px; gap: 6px; }
+.custom-shell-heading--project > text { @include type.text(section); overflow: hidden; text-overflow: ellipsis; }
+.custom-shell-avatar { display: block; flex: none; width: 24px; height: 24px; border-radius: 50%; }
+.custom-shell-capsule { position: absolute; top: 5px; right: 8px; display: flex; align-items: center; justify-content: space-evenly; width: 86px; height: 32px; border: 1px solid theme.$border; border-radius: 20px; }
+.custom-shell-dots { display: flex; align-items: center; gap: 3px; }
+.custom-shell-dots > view { width: 4px; height: 4px; border-radius: 50%; background: theme.$text-primary; }
+.custom-shell-dots > view:nth-child(2) { width: 5px; height: 5px; }
+.custom-shell-capsule-rule { height: 17px; width: 1px; background: theme.$border; }
+.custom-shell-target { width: 17px; height: 17px; padding: 3px; border: 2px solid theme.$text-primary; border-radius: 50%; }
+.custom-shell-target > view { width: 7px; height: 7px; border-radius: 50%; background: theme.$text-primary; }
+.custom-shell-scroll { flex: 1; min-height: 0; height: 0; width: 100%; }
+.custom-shell-footer { position: relative; z-index: 4; flex: none; padding: 10px 16px 34px; border-top: 1px solid theme.$border; background: theme.$surface; box-shadow: 0 -4px 20px rgba(23, 23, 23, .025); }
+.custom-shell-safe-area { position: absolute; bottom: 0; left: 0; right: 0; z-index: 5; height: 20px; background: theme.$surface; pointer-events: none; }
+.custom-shell-safe-area > view { width: 134px; height: 4px; margin: 6px auto 0; border-radius: 4px; background: theme.$text-primary; }
+.custom-shell--weapp { padding-bottom: env(safe-area-inset-bottom); }
+.custom-shell--weapp.custom-shell--with-footer { padding-bottom: 0; }
+.custom-shell--weapp .custom-shell-footer { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }

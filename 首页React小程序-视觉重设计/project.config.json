@@ -1,0 +1,14 @@
+{
+  "miniprogramRoot": "dist/weapp",
+  "projectname": "xiaotu-home",
+  "description": "猫几-AI 一键定制首页",
+  "appid": "touristappid",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "compileHotReLoad": true
+  },
+  "compileType": "miniprogram"
+}

@@ -1,0 +1,63 @@
+@use '../../styles/theme' as theme;
+@use '../../styles/typography' as type;
+
+.portrait-category-page .custom-shell-header { border-bottom: 1px solid theme.$border; }
+.portrait-category-layout { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; background: theme.$page; }
+.portrait-category-filters { position: relative; z-index: 2; flex: none; width: 100%; height: 40px; white-space: nowrap; border-bottom: 1px solid theme.$border; background: theme.$surface; overscroll-behavior-x: contain; }
+.portrait-category-filter-list { display: flex; align-items: center; width: 100%; padding: 0 8px; }
+.portrait-category-page .portrait-category-filter {
+  @include type.text(item);
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  width: 0;
+  height: 39px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: theme.$text-primary;
+}
+.portrait-category-filter > text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.portrait-category-page .portrait-category-filter--open,
+.portrait-category-page .portrait-category-filter--selected { color: theme.$primary; font-weight: 600; }
+.portrait-category-down { flex: none; width: 6px; height: 6px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform 160ms ease; }
+.portrait-category-filter--open .portrait-category-down { margin-top: 3px; transform: rotate(225deg); }
+.portrait-category-gallery { flex: 1; width: 100%; min-height: 0; height: 0; }
+.portrait-category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; padding: 0 12px 24px; }
+.portrait-category-page .portrait-category-card { display: block; width: 100%; min-width: 0; overflow: hidden; border-radius: theme.$radius-media; background: theme.$surface; text-align: left; }
+.portrait-category-media { position: relative; height: 0; padding-top: 150%; overflow: hidden; border-radius: theme.$radius-media; background: theme.$surface-selected; }
+.portrait-category-photo { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; border-radius: theme.$radius-media; }
+.portrait-category-caption { display: flex; align-items: center; min-height: 36px; padding: 8px 0 6px; }
+.portrait-category-caption-title { @include type.text(item); display: block; min-width: 0; overflow: hidden; color: theme.$text-primary; text-overflow: ellipsis; white-space: nowrap; }
+.portrait-category-card:active { opacity: .82; }
+.portrait-category-dropdown-layer { position: absolute; z-index: 4; top: 40px; right: 0; bottom: 0; left: 0; }
+.portrait-category-scrim { position: absolute; inset: 0; background: rgba(23, 23, 23, .42); }
+.portrait-category-dropdown { position: relative; overflow: hidden; width: 100%; border-radius: 0 0 12px 12px; background: theme.$surface; box-shadow: 0 8px 20px rgba(23, 23, 23, .06); }
+.portrait-category-options { width: 100%; }
+.portrait-category-page .portrait-category-option {
+  @include type.text(body);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 20px;
+  border: 0;
+  border-bottom: 1px solid theme.$surface-selected;
+  border-radius: 0;
+  background: theme.$surface;
+  color: theme.$text-primary;
+  text-align: left;
+}
+.portrait-category-page .portrait-category-option:last-child { border-bottom: 0; }
+.portrait-category-page .portrait-category-option--selected { color: theme.$primary; font-weight: 600; }
+.portrait-category-option-check { flex: none; width: 6px; height: 11px; margin: -3px 3px 0 16px; border-right: 2px solid theme.$primary; border-bottom: 2px solid theme.$primary; transform: rotate(45deg); }
+.portrait-category-option:active, .portrait-category-filter:active { opacity: .8; }
+.portrait-category-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 96px 16px; text-align: center; }
+.portrait-category-empty-title { @include type.text(item); color: theme.$text-primary; }
+.portrait-category-empty-note { @include type.text(body); color: theme.$text-secondary; }
+.portrait-category-page .portrait-category-reset { @include type.text(button); margin-top: 8px; padding: 9px 22px; border: 1px solid theme.$border; border-radius: 20px; color: theme.$text-primary; background: theme.$surface; }

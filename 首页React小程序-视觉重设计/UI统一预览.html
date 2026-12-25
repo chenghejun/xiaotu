@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>猫几 · UI 统一预览</title>
+    <link rel="stylesheet" href="./preview-shell.css" />
+    <link rel="stylesheet" href="./src/preview/review.css" />
+  </head>
+  <body>
+    <section id="file-preview-entry" class="file-preview-entry" hidden aria-labelledby="file-preview-title">
+      <span class="file-preview-label">猫几 · UI 页面预览</span>
+      <h1 id="file-preview-title">正在连接本地预览</h1>
+      <p id="file-preview-status" role="status">连接后将打开当前页面，评论显示在右侧，并从项目文件夹读取。</p>
+      <div class="file-preview-actions">
+        <a id="file-preview-link" href="http://127.0.0.1:4173/">打开统一预览</a>
+        <button id="file-preview-retry" type="button">重新连接</button>
+      </div>
+      <p class="file-preview-help">如果尚未启动，请在当前文件夹双击「启动UI预览.command」，然后重新连接。</p>
+    </section>
+    <header class="preview-header">
+      <div class="preview-heading">
+        <span class="preview-heading-label">猫几 · UI 页面预览</span>
+        <span id="mobile-page-title" class="mobile-page-title">首页</span>
+        <button type="button" id="page-menu-toggle" class="page-menu-toggle" aria-expanded="false" aria-controls="page-navigation">全部页面 <span aria-hidden="true">⌄</span></button>
+      </div>
+      <nav id="page-navigation" class="preview-nav" aria-label="UI 界面导航">
+        <section class="nav-group" data-group="v13">
+          <button type="button" class="nav-group-header" aria-expanded="true">
+            <span class="nav-group-badge">V1.3</span>
+            <span class="nav-group-title">邀请有礼</span>
+            <span class="nav-group-count">5</span>
+            <span class="nav-group-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="nav-group-items">
+            <button type="button" data-view="v13-profile" aria-pressed="false" aria-controls="ui-preview">我的 · 邀请入口</button>
+            <button type="button" data-view="invite-home" aria-pressed="false" aria-controls="ui-preview">邀请有礼 · 首页</button>
+            <button type="button" data-view="invite-received" aria-pressed="false" aria-controls="ui-preview">好友接收邀请</button>
+            <button type="button" data-view="invite-claimed" aria-pressed="false" aria-controls="ui-preview">奖励领取成功</button>
+            <button type="button" data-view="my-coupons" aria-pressed="false" aria-controls="ui-preview">我的优惠券</button>
+          </div>
+        </section>
+        <section class="nav-group" data-group="admin">
+          <button type="button" class="nav-group-header" aria-expanded="true">
+            <span class="nav-group-badge">Web</span>
+            <span class="nav-group-title">运营管理后台</span>
+            <span class="nav-group-count">4</span>
+            <span class="nav-group-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="nav-group-items">
+            <button type="button" data-view="admin-overview" aria-pressed="false" aria-controls="ui-preview">后台 · 数据概览</button>
+            <button type="button" data-view="admin-invite-settings" aria-pressed="false" aria-controls="ui-preview">后台 · 活动设置</button>
+            <button type="button" data-view="admin-invite-records" aria-pressed="false" aria-controls="ui-preview">后台 · 邀请记录</button>
+            <button type="button" data-view="admin-users" aria-pressed="false" aria-controls="ui-preview">后台 · 用户列表</button>
+          </div>
+        </section>
+        <section class="nav-group">
+          <button type="button" class="nav-group-header" aria-expanded="true">
+            <span class="nav-group-badge">V1.0</span>
+            <span class="nav-group-title">核心定制与购买</span>
+            <span class="nav-group-count">10</span>
+            <span class="nav-group-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="nav-group-items">
+            <button type="button" data-view="home" aria-pressed="true" aria-controls="ui-preview">首页</button>
+            <button type="button" data-view="scrolled" aria-pressed="false" aria-controls="ui-preview">首页上滑</button>
+            <button type="button" data-view="products" aria-pressed="false" aria-controls="ui-preview">商品</button>
+            <button type="button" data-view="product-detail" aria-pressed="false" aria-controls="ui-preview">商品详情</button>
+            <button type="button" data-view="one-click-customize" aria-pressed="false" aria-controls="ui-preview">一键定制</button>
+            <button type="button" data-view="customization-detail" aria-pressed="false" aria-controls="ui-preview">定制详情</button>
+            <button type="button" data-view="clothing-customization-detail" aria-pressed="false" aria-controls="ui-preview">定制服装详情</button>
+            <button type="button" data-view="customization-purchased" aria-pressed="false" aria-controls="ui-preview">定制详情（已购买）</button>
+            <button type="button" data-view="my-customizations" aria-pressed="false" aria-controls="ui-preview">我的定制</button>
+            <button type="button" data-view="profile" aria-pressed="false" aria-controls="ui-preview">我的</button>
+          </div>
+        </section>
+        <section class="nav-group">
+          <button type="button" class="nav-group-header" aria-expanded="true">
+            <span class="nav-group-badge">V1.1</span>
+            <span class="nav-group-title">写真与充值闭环</span>
+            <span class="nav-group-count">8</span>
+            <span class="nav-group-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="nav-group-items">
+            <button type="button" data-view="templates" aria-pressed="false" aria-controls="ui-preview">写真模板</button>
+            <button type="button" data-view="portrait-category" aria-pressed="false" aria-controls="ui-preview">写真分类详情</button>
+            <button type="button" data-view="portrait" aria-pressed="false" aria-controls="ui-preview">定制写真</button>
+            <button type="button" data-view="result" aria-pressed="false" aria-controls="ui-preview">写真结果</button>
+            <button type="button" data-view="share-landing" aria-pressed="false" aria-controls="ui-preview">分享落地页</button>
+            <button type="button" data-view="recharge" aria-pressed="false" aria-controls="ui-preview">禾苗充值</button>
+            <button type="button" data-view="recharge-history" aria-pressed="false" aria-controls="ui-preview">禾苗充值（有记录）</button>
+            <button type="button" data-view="purchase-points" aria-pressed="false" aria-controls="ui-preview">购买禾苗弹框</button>
+          </div>
+        </section>
+        <section class="nav-group">
+          <button type="button" class="nav-group-header" aria-expanded="true">
+            <span class="nav-group-badge">V1.2</span>
+            <span class="nav-group-title">渠道推广中心</span>
+            <span class="nav-group-count">9</span>
+            <span class="nav-group-arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="nav-group-items">
+            <button type="button" data-view="channel-promotion" aria-pressed="false" aria-controls="ui-preview">渠道中心 · 推广</button>
+            <button type="button" data-view="channel-channels" aria-pressed="false" aria-controls="ui-preview">渠道中心 · 渠道</button>
+            <button type="button" data-view="channel-flow-register" aria-pressed="false" aria-controls="ui-preview">渠道流水 · 注册</button>
+            <button type="button" data-view="channel-flow-recharge" aria-pressed="false" aria-controls="ui-preview">渠道流水 · 充值禾苗</button>
+            <button type="button" data-view="channel-flow-consume" aria-pressed="false" aria-controls="ui-preview">渠道流水 · 消费禾苗</button>
+            <button type="button" data-view="channel-flow-purchase" aria-pressed="false" aria-controls="ui-preview">渠道流水 · 商品购买</button>
+            <button type="button" data-view="channel-settlement" aria-pressed="false" aria-controls="ui-preview">渠道中心 · 结算</button>
+            <button type="button" data-view="channel-empty" aria-pressed="false" aria-controls="ui-preview">渠道中心 · 空状态</button>
+            <button type="button" data-view="channel-zero-data" aria-pressed="false" aria-controls="ui-preview">渠道中心 · 零数据</button>
+          </div>
+        </section>
+      </nav>
+      <a id="direct-link" class="fullscreen-btn" href="./dist/h5/index.html#/pages/index/index" target="_blank">📱 全屏原生预览 ↗</a>
+    </header>
+    <button type="button" id="page-menu-backdrop" class="page-menu-backdrop" aria-label="收起页面目录" hidden></button>
+    <button type="button" id="review-toggle" class="review-launch" aria-expanded="false" aria-controls="review-panel-root">评论 / 页面备注</button>
+    <main>
+      <div class="preview-viewport"><iframe id="ui-preview" title="猫几首页 UI 预览" src="about:blank"></iframe></div>
+      <aside id="review-panel-root" class="review-panel" aria-label="页面评论" data-open="false" hidden></aside>
+    </main>
+    <script>
+      (() => {
+        // File URLs cannot share the iframe DOM needed by the right-hand review panel.
+        // Connect to the existing preview service before loading the UI workspace.
+        if (location.protocol === 'file:') {
+          document.body.classList.add('is-file-entry');
+          document.getElementById('file-preview-entry').hidden = false;
+          const status = document.getElementById('file-preview-status');
+          const title = document.getElementById('file-preview-title');
+          const link = document.getElementById('file-preview-link');
+          const retry = document.getElementById('file-preview-retry');
+          const enterOfflinePreview = () => {
+            document.body.classList.remove('is-file-entry');
+            document.body.classList.add('is-offline-preview');
+            document.getElementById('file-preview-entry').hidden = true;
+          };
+          const destination = () => {
+            const url = new URL('http://127.0.0.1:4173/');
+            url.search = location.search;
+            url.hash = location.hash;
+            return url.href;
+          };
+          function connect() {
+            link.href = destination();
+            retry.disabled = true;
+            title.textContent = '正在连接本地预览';
+            status.textContent = '连接后将打开当前页面，评论显示在右侧，并从项目文件夹读取。';
+            const token = Date.now().toString(36) + Math.random().toString(36).slice(2);
+            const probe = document.createElement('iframe');
+            probe.hidden = true;
+            probe.setAttribute('aria-hidden', 'true');
+            probe.title = '本地预览连接检查';
+            let timeout;
+            const cleanup = () => {
+              clearTimeout(timeout);
+              window.removeEventListener('message', receive);
+              probe.remove();
+              retry.disabled = false;
+            };
+            function receive(event) {
+              if (event.source !== probe.contentWindow || event.origin !== 'http://127.0.0.1:4173' ||
+                  event.data?.type !== 'xiaotu:preview-connection' || event.data.projectId !== 'xiaotu-visual-redesign' || event.data.token !== token) return;
+              cleanup();
+              location.replace(destination());
+            }
+            window.addEventListener('message', receive);
+            timeout = setTimeout(() => {
+              cleanup();
+              title.textContent = '正在打开离线预览';
+              status.textContent = '本地服务未启动，先显示当前页面；启动服务后可使用右侧评论栏并同步评论文件。';
+              window.setTimeout(enterOfflinePreview, 120);
+            }, 1200);
+            probe.src = 'http://127.0.0.1:4173/preview-connection.html?token=' + encodeURIComponent(token);
+            document.body.appendChild(probe);
+          }
+          retry.addEventListener('click', connect);
+          window.addEventListener('hashchange', () => { link.href = destination(); });
+          connect();
+        }
+        const frame = document.getElementById('ui-preview');
+        const directLink = document.getElementById('direct-link');
+        const viewport = document.querySelector('.preview-viewport');
+        const mobileTitle = document.getElementById('mobile-page-title');
+        const menuToggle = document.getElementById('page-menu-toggle');
+        const menuBackdrop = document.getElementById('page-menu-backdrop');
+        const mobileLayout = window.matchMedia('(max-width: 700px)');
+        const reviewPanel = document.getElementById('review-panel-root');
+        const reviewToggle = document.getElementById('review-toggle');
+        let reviewOpen = !mobileLayout.matches && location.protocol !== 'file:';
+        let phoneReviewOpen = reviewOpen;
+        const buttons = [...document.querySelectorAll('[data-view]')];
+        const views = {
+          home: { label: '首页', url: './dist/h5/index.html#/pages/index/index' },
+          scrolled: { label: '首页上滑', url: './dist/h5/index.html?preview=scrolled#/pages/index/index' },
+          products: { label: '商品', url: './dist/h5/index.html?tab=products#/pages/index/index' },
+          'product-detail': { label: '商品详情', url: './dist/h5/index.html#/pages/product-detail/index' },
+          'customization-detail': { label: '定制详情', url: './dist/h5/index.html#/pages/customization-detail/index' },
+          'clothing-customization-detail': { label: '定制服装详情', url: './dist/h5/index.html#/pages/clothing-customization-detail/index' },
+          'customization-purchased': { label: '定制详情（已购买）', url: './dist/h5/index.html#/pages/customization-purchased/index' },
+          'my-customizations': { label: '我的定制', url: './dist/h5/index.html#/pages/my-customizations/index' },
+          'one-click-customize': { label: '一键定制', url: './dist/h5/index.html#/pages/one-click-customize/index' },
+          'purchase-points': { label: '购买禾苗弹框', url: './dist/h5/index.html#/pages/purchase-points/index' },
+          profile: { label: '我的', url: './dist/h5/index.html?tab=profile#/pages/index/index' },
+          'channel-promotion': { label: '渠道中心 · 推广', url: './dist/h5/index.html#/pages/channel-center/index' },
+          'channel-channels': { label: '渠道中心 · 渠道', url: './dist/h5/index.html?view=channels#/pages/channel-center/index' },
+          'channel-flow-register': { label: '渠道流水 · 注册', url: './dist/h5/index.html?view=flows&flow=register#/pages/channel-center/index' },
+          'channel-flow-recharge': { label: '渠道流水 · 充值禾苗', url: './dist/h5/index.html?view=flows&flow=recharge#/pages/channel-center/index' },
+          'channel-flow-consume': { label: '渠道流水 · 消费禾苗', url: './dist/h5/index.html?view=flows&flow=consume#/pages/channel-center/index' },
+          'channel-flow-purchase': { label: '渠道流水 · 商品购买', url: './dist/h5/index.html?view=flows&flow=purchase#/pages/channel-center/index' },
+          'channel-settlement': { label: '渠道中心 · 结算', url: './dist/h5/index.html?view=settlement#/pages/channel-center/index' },
+          'channel-empty': { label: '渠道中心 · 空状态', url: './dist/h5/index.html?view=channels&empty=1#/pages/channel-center/index' },
+          'channel-zero-data': { label: '渠道中心 · 零数据', url: './dist/h5/index.html?view=channels&zero=1#/pages/channel-center/index' },
+          portrait: { label: '定制写真', url: './dist/h5/index.html#/pages/portrait/index' },
+          templates: { label: '写真模板', url: './dist/h5/index.html?tab=templates#/pages/index/index' },
+          'portrait-category': { label: '写真分类详情', url: './dist/h5/index.html#/pages/portrait-category/index' },
+          result: { label: '写真结果', url: './dist/h5/index.html#/pages/result/index' },
+          'share-landing': { label: '分享落地页', url: './dist/h5/index.html#/pages/share-landing/index' },
+          recharge: { label: '禾苗充值', url: './dist/h5/index.html#/pages/recharge/index' },
+          'recharge-history': { label: '禾苗充值（有记录）', url: './dist/h5/index.html#/pages/recharge/index?history=records' },
+          'v13-profile': { label: '我的 · 邀请入口', url: './dist/h5/index.html?tab=profile&entry=v13#/pages/index/index' },
+          'invite-home': { label: '邀请有礼 · 首页', url: './dist/h5/index.html?view=promotion#/pages/invite/index' },
+          'invite-received': { label: '好友接收邀请', url: './dist/h5/index.html?view=received#/pages/invite/index' },
+          'invite-claimed': { label: '奖励领取成功', url: './dist/h5/index.html?view=claimed#/pages/invite/index' },
+          'my-coupons': { label: '我的优惠券', url: './dist/h5/index.html?view=coupons#/pages/coupons/index' },
+          'admin-overview': { label: '后台 · 数据概览', url: './admin.html?page=overview', desktop: true },
+          'admin-invite-settings': { label: '后台 · 活动设置', url: './admin.html?page=invite&tab=settings', desktop: true },
+          'admin-invite-records': { label: '后台 · 邀请记录', url: './admin.html?page=invite&tab=records', desktop: true },
+          'admin-users': { label: '后台 · 用户列表', url: './admin.html?page=users', desktop: true }
+        };
+
+        function closeMenu() {
+          document.body.classList.remove('is-menu-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuBackdrop.hidden = true;
+        }
+
+        function setReviewPanelOpen(open) {
+          reviewOpen = open;
+          reviewPanel.hidden = !open;
+          reviewPanel.dataset.open = String(open);
+          reviewToggle.setAttribute('aria-expanded', String(open));
+          document.body.classList.toggle('has-review-panel', open);
+        }
+
+        function syncReviewPanel() {
+          frame.contentWindow.postMessage({ type: 'xiaotu:review-toggle', open: reviewOpen }, '*');
+        }
+
+        function fitViewport() {
+          const isDesktopView = document.body.classList.contains('is-desktop-view');
+          const frameDocument = frame.contentDocument;
+          if (frameDocument?.head && frameDocument.URL && frameDocument.URL !== 'about:blank' && !isDesktopView) {
+            if (!frameDocument.getElementById('mobile-preview-styles')) {
+              const link = frameDocument.createElement('link');
+              link.id = 'mobile-preview-styles';
+              link.rel = 'stylesheet';
+              link.href = new URL('./mobile-preview.css', location.href).href;
+              frameDocument.head.appendChild(link);
+            }
+            frameDocument.documentElement.classList.toggle('is-mobile-preview', mobileLayout.matches);
+          }
+          if (isDesktopView) {
+            if (!mobileLayout.matches) {
+              const webWidth = 1280;
+              const availWidth = viewport.clientWidth;
+              const availHeight = viewport.clientHeight;
+              if (availWidth > 0 && availWidth < webWidth) {
+                const scale = availWidth / webWidth;
+                viewport.style.setProperty('--frame-scale', String(scale));
+                viewport.style.setProperty('--frame-width', webWidth + 'px');
+                viewport.style.setProperty('--frame-height', (availHeight / scale) + 'px');
+              } else {
+                viewport.style.removeProperty('--frame-scale');
+                viewport.style.removeProperty('--frame-width');
+                viewport.style.removeProperty('--frame-height');
+              }
+              closeMenu();
+            } else {
+              viewport.style.removeProperty('--frame-scale');
+              viewport.style.removeProperty('--frame-width');
+              viewport.style.removeProperty('--frame-height');
+            }
+            return;
+          }
+          viewport.style.removeProperty('--frame-width');
+          if (!mobileLayout.matches) {
+            viewport.style.removeProperty('--frame-scale');
+            viewport.style.removeProperty('--frame-height');
+            closeMenu();
+            return;
+          }
+          const scale = viewport.clientWidth / 375;
+          if (scale <= 0) return;
+          viewport.style.setProperty('--frame-scale', String(scale));
+          viewport.style.setProperty('--frame-height', (viewport.clientHeight / scale) + 'px');
+        }
+
+        function setGroupOpen(group, open) {
+          if (!group) return;
+          group.classList.toggle('is-collapsed', !open);
+          group.querySelector('.nav-group-header')?.setAttribute('aria-expanded', String(open));
+        }
+
+        function markView(id) {
+          if (!Object.prototype.hasOwnProperty.call(views, id)) id = 'home';
+          const isDesktop = Boolean(views[id].desktop);
+          const desktopChanged = document.body.classList.contains('is-desktop-view') !== isDesktop;
+          document.body.classList.toggle('is-desktop-view', isDesktop);
+          if (desktopChanged) {
+            setReviewPanelOpen(phoneReviewOpen);
+            syncReviewPanel();
+          }
+          buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === id)));
+          frame.title = '猫几' + views[id].label + ' UI 预览';
+          mobileTitle.textContent = views[id].label;
+          history.replaceState(null, '', '#' + id);
+          if (directLink) {
+            directLink.href = views[id].url;
+            directLink.textContent = isDesktop ? '🖥 全屏 Web 后台预览 ↗' : '📱 全屏原生预览 ↗';
+          }
+          frame.contentWindow.postMessage({ type: 'xiaotu:review-context', id, label: views[id].label }, '*');
+          const activeButton = buttons.find(button => button.dataset.view === id);
+          setGroupOpen(activeButton?.closest('.nav-group'), true);
+          if (mobileLayout.matches && !document.body.classList.contains('is-menu-open')) {
+            activeButton?.scrollIntoView({ block: 'nearest', inline: 'center' });
+          }
+          if (desktopChanged) fitViewport();
+        }
+
+        function showView(id) {
+          if (!Object.prototype.hasOwnProperty.call(views, id)) id = 'home';
+          closeMenu();
+          markView(id);
+          frame.src = views[id].url;
+        }
+
+        menuToggle.addEventListener('click', () => {
+          const open = menuToggle.getAttribute('aria-expanded') !== 'true';
+          document.body.classList.toggle('is-menu-open', open);
+          menuToggle.setAttribute('aria-expanded', String(open));
+          menuBackdrop.hidden = !open;
+        });
+        menuBackdrop.addEventListener('click', closeMenu);
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape') closeMenu();
+        });
+        window.addEventListener('resize', fitViewport);
+        if (window.ResizeObserver) new ResizeObserver(fitViewport).observe(viewport);
+        fitViewport();
+
+        reviewToggle.addEventListener('click', () => {
+          closeMenu();
+          setReviewPanelOpen(!reviewOpen);
+          if (!document.body.classList.contains('is-desktop-view')) phoneReviewOpen = reviewOpen;
+          syncReviewPanel();
+          fitViewport();
+        });
+        frame.addEventListener('load', () => {
+          fitViewport();
+          markView(location.hash.slice(1) || 'home');
+          syncReviewPanel();
+        });
+        window.addEventListener('message', event => {
+          if (event.source !== frame.contentWindow) return;
+          if (event.data?.type === 'xiaotu:review-ready') {
+            markView(location.hash.slice(1) || 'home');
+            syncReviewPanel();
+          }
+          if (event.data?.type === 'xiaotu:review-state' && typeof event.data.open === 'boolean') setReviewPanelOpen(event.data.open);
+        });
+        document.querySelectorAll('.nav-group-header').forEach(header => header.addEventListener('click', () => {
+          const group = header.closest('.nav-group');
+          if (group) setGroupOpen(group, group.classList.contains('is-collapsed'));
+        }));
+        buttons.forEach(button => button.addEventListener('click', () => {
+          if (location.hash.slice(1) !== button.dataset.view) history.pushState(null, '', '#' + button.dataset.view);
+          showView(button.dataset.view);
+        }));
+        window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
+        window.addEventListener('message', event => {
+          if (event.source !== frame.contentWindow || !event.data || event.data.type !== 'xiaotu:preview-view') return;
+          const id = event.data.view;
+          if (Object.prototype.hasOwnProperty.call(views, id)) markView(id);
+        });
+
+        // Initialize view based on hash or default to home
+        const initialView = location.hash.slice(1);
+        setReviewPanelOpen(reviewOpen);
+        showView(initialView || 'home');
+      })();
+    </script>
+  </body>
+</html>

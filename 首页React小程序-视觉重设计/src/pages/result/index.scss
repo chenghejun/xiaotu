@@ -1,0 +1,144 @@
+@use '../../styles/theme' as theme;
+@use '../../styles/typography' as type;
+@use '../../styles/buttons' as buttons;
+
+.result-page {
+  position: relative;
+  width: 375px;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 20%, rgba(theme.$primary, .16), transparent 27%),
+    linear-gradient(145deg, theme.$surface-soft 0%, theme.$primary-soft 100%);
+  color: theme.$text-primary;
+  font-family: type.$family;
+}
+
+.result-page::before {
+  content: '';
+  position: absolute;
+  right: -22px;
+  top: 106px;
+  width: 96px;
+  height: 96px;
+  border: 1px solid rgba(17, 17, 17, .08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.result-page::after {
+  content: '';
+  position: absolute;
+  left: -26px;
+  bottom: 122px;
+  width: 76px;
+  height: 76px;
+  border-radius: 24px;
+  background: rgba(theme.$primary, .1);
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+.result-page--weapp { min-height: 100vh; }
+
+.result-status {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  height: 44px;
+  padding: 16px 18px 0 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, .9);
+  backdrop-filter: blur(12px);
+}
+
+.result-time { @include type.text(system); }
+.result-status-icons { display: flex; align-items: center; gap: 6px; height: 14px; }
+.result-wifi { width: 15px; height: 10px; border: 2px solid #050505; border-color: #050505 transparent transparent; border-radius: 50%; position: relative; }
+.result-wifi::after { content: ''; position: absolute; left: 4px; top: 5px; width: 4px; height: 4px; border-radius: 50%; background: #050505; }
+.result-signal { width: 16px; height: 12px; background: linear-gradient(to right, #050505 0 3px, transparent 3px 5px, #050505 5px 8px, transparent 8px 10px, #050505 10px 13px, transparent 13px 14px, #050505 14px 16px); clip-path: polygon(0 75%, 18% 75%, 18% 55%, 42% 55%, 42% 35%, 65% 35%, 65% 15%, 100% 15%, 100% 100%, 0 100%); }
+.result-battery { width: 22px; height: 11px; padding: 1px; border: 1px solid #050505; border-radius: 3px; box-sizing: border-box; }
+.result-battery > * { display: block; width: 17px; height: 7px; border-radius: 1px; background: theme.$primary; }
+
+.result-header {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  z-index: 5;
+  width: 375px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, .9);
+  border-bottom: 1px solid rgba(17, 17, 17, .07);
+  backdrop-filter: blur(12px);
+}
+
+.result-back { position: absolute; left: 14px; top: 0; width: 42px; height: 44px; display: flex; align-items: center; }
+.result-back > * { width: 11px; height: 11px; border-left: 2px solid #111; border-bottom: 2px solid #111; transform: rotate(45deg); }
+.result-title { @include type.text(page); }
+.result-capsule { position: absolute; right: 14px; top: 7px; width: 78px; height: 30px; border-radius: 18px; background: #f7f7f7; display: flex; align-items: center; justify-content: space-evenly; font-size: 11px; }
+.result-capsule view { width: 1px; height: 16px; background: rgba(0, 0, 0, .15); }
+
+.result-stage {
+  position: absolute;
+  top: 88px;
+  bottom: 112px;
+  left: 12px;
+  right: 12px;
+  margin: auto;
+  height: 526.5px;
+  border-radius: 16px;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid rgba(theme.$primary, .48);
+  background: transparent;
+  box-shadow: 0 16px 32px rgba(17, 17, 17, .13);
+  box-sizing: border-box;
+}
+.result-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+  object-fit: cover;
+}
+
+.result-footer { position: absolute; bottom: 0; left: 0; z-index: 4; width: 375px; height: 112px; padding: 12px 18px 20px; display: flex; align-items: flex-start; gap: 10px; background: rgba(255,255,255,.93); border-top: 1px solid rgba(17,17,17,.08); box-shadow: 0 -10px 25px rgba(17, 17, 17, .08); backdrop-filter: blur(14px); box-sizing: border-box; }
+.result-action { @include type.text(button); height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.result-action--secondary { width: 108px; border: 1px solid rgba(17,17,17,.12); background: rgba(255,255,255,.76); color: #222; }
+.result-action--primary { @include type.text(primary-action); flex: 1; background: theme.$primary; color: theme.$on-primary-large; box-shadow: 0 8px 18px rgba(theme.$primary, .24); }
+.result-save-svg {
+  width: 17px;
+  height: 17px;
+  stroke: #222;
+  stroke-width: 2.2;
+ flex-shrink: 0; }
+.result-safe-bar { position: absolute; bottom: 9px; left: 121px; width: 134px; height: 5px; border-radius: 5px; background: #333; }
+.result-page--weapp .result-status, .result-page--weapp .result-capsule, .result-page--weapp .result-safe-bar { display: none; }
+.result-page--weapp .result-header { top: env(safe-area-inset-top); }
+.result-page--weapp .result-stage { top: calc(env(safe-area-inset-top) + 44px); bottom: calc(112px + env(safe-area-inset-bottom)); margin: auto; height: 526.5px; }
+.result-page--weapp .result-footer { bottom: env(safe-area-inset-bottom); }
+.result-action:active { transform: scale(.98); }
+
+
+/* Light image workspace with a single orange main action. */
+.result-page { background: theme.$page; }
+.result-page::before, .result-page::after { opacity: 0; }
+.result-status, .result-header { background: theme.$surface; backdrop-filter: none; }
+.result-header { border-color: theme.$border; }
+.result-capsule { background: theme.$surface-soft; }
+.result-stage { border-radius: 10px; border-color: theme.$border; box-shadow: none; }
+.result-photo { border-radius: 9px; }
+.result-footer { background: theme.$surface; border-color: theme.$border; box-shadow: 0 -4px 14px rgba(23,23,23,.025); backdrop-filter: none; }
+.result-action { border-radius: 48px; }
+.result-action--secondary { @include buttons.secondary; }
+.result-save-svg { stroke: theme.$text-primary; }
+.result-action--primary { @include buttons.primary; }
+.result-action--primary:active { background: theme.$primary-hover; }

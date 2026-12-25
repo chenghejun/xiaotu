@@ -1,0 +1,632 @@
+@use '../../styles/theme' as theme;
+@use '../../styles/typography' as type;
+@use '../../styles/buttons' as buttons;
+
+.portrait-page {
+  position: relative;
+  width: 100%;
+  max-width: 375px;
+  margin: 0 auto;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 94% 15%, rgba(theme.$primary, .18), transparent 28%),
+    linear-gradient(145deg, theme.$surface-soft 0%, theme.$primary-soft 100%);
+  color: theme.$text-primary;
+  font-family: type.$family;
+}
+
+.portrait-page::before {
+  content: '';
+  position: absolute;
+  top: 96px;
+  left: -32px;
+  width: 92px;
+  height: 92px;
+  border: 1px solid rgba(17, 17, 17, .08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.portrait-page::after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  bottom: 120px;
+  width: 80px;
+  height: 80px;
+  border-radius: 22px;
+  background: rgba(theme.$primary, .11);
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+
+.portrait-page--weapp {
+  min-height: 100vh;
+  background: #f7f7f7;
+}
+
+.portrait-status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  width: 100%;
+  height: 44px;
+  padding: 16px 14px 0 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, .9);
+  backdrop-filter: blur(12px);
+}
+
+.portrait-time { @include type.text(system);
+  
+  
+  
+}
+
+.portrait-status-icons {
+  height: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.portrait-wifi {
+  width: 15px;
+  height: 10px;
+  border: 2px solid #050505;
+  border-color: #050505 transparent transparent;
+  border-radius: 50%;
+  position: relative;
+}
+
+.portrait-wifi::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #050505;
+}
+
+.portrait-signal {
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #050505 0 3px, transparent 3px 5px, #050505 5px 8px, transparent 8px 10px, #050505 10px 13px, transparent 13px 14px, #050505 14px 16px);
+  clip-path: polygon(0 75%, 18% 75%, 18% 55%, 42% 55%, 42% 35%, 65% 35%, 65% 15%, 100% 15%, 100% 100%, 0 100%);
+}
+
+.portrait-battery {
+  width: 22px;
+  height: 11px;
+  padding: 1px;
+  border: 1px solid #050505;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+.portrait-battery > * {
+  display: block;
+  width: 17px;
+  height: 7px;
+  border-radius: 1px;
+  background: theme.$primary;
+}
+
+.portrait-header {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  z-index: 7;
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, .9);
+  border-bottom: 1px solid rgba(17, 17, 17, .07);
+  backdrop-filter: blur(12px);
+}
+
+.portrait-back {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  width: 40px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.portrait-back-chevron {
+  width: 11px;
+  height: 11px;
+  border-left: 2px solid #111;
+  border-bottom: 2px solid #111;
+  transform: rotate(45deg);
+}
+
+.portrait-title { @include type.text(page);
+  color: theme.$text-primary;
+  
+  
+  
+  
+}
+
+.portrait-capsule {
+  position: absolute;
+  right: 14px;
+  top: 7px;
+  width: 78px;
+  height: 30px;
+  border-radius: 18px;
+  background: #f7f7f7;
+  display: flex;
+  align-items: center;
+}
+
+.portrait-dots {
+  display: flex;
+  gap: 3px;
+  margin-left: 12px;
+}
+
+.portrait-dots > * {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #111;
+}
+
+.portrait-capsule-divider {
+  width: 1px;
+  height: 16px;
+  margin-left: 9px;
+  background: rgba(0, 0, 0, .15);
+}
+
+.portrait-target {
+  width: 15px;
+  height: 15px;
+  margin-left: 9px;
+  border: 1.5px solid #111;
+  border-radius: 50%;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.portrait-target::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #111;
+}
+
+.portrait-stage {
+  position: absolute;
+  top: 92px;
+  left: 12px;
+  right: 12px;
+  height: 526.5px;
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(theme.$primary, .48);
+  background: transparent;
+  box-shadow: 0 16px 32px rgba(17, 17, 17, .13);
+  box-sizing: border-box;
+}
+
+.portrait-swiper {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.portrait-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  filter: saturate(1.03) contrast(1.01);
+}
+
+.portrait-sample-scroll {
+  position: absolute;
+  top: 626px;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  width: 100%;
+  white-space: nowrap;
+  box-sizing: border-box;
+  padding: 0 0 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+    color: transparent;
+  }
+}
+
+.portrait-sample-strip {
+  display: inline-flex;
+  gap: 8px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  min-width: 100%;
+}
+
+.portrait-sample {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  padding: 2px;
+  border: 1.5px solid rgba(17, 17, 17, .14);
+  border-radius: 10px;
+  box-sizing: border-box;
+  background: #fff;
+  cursor: pointer;
+}
+
+.portrait-sample--active {
+  border: 2px solid theme.$primary;
+  box-shadow: 0 3px 11px rgba(theme.$primary, .28), 0 0 0 2px rgba(theme.$primary, .22);
+}
+
+.portrait-sample > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+}
+
+.portrait-upload {
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  z-index: 3;
+  width: 88px;
+  height: 84px;
+  border: 3px solid #fff;
+  border-radius: 12px 0 0 12px;
+  box-sizing: border-box;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
+  overflow: hidden;
+}
+
+.portrait-upload-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px 0 0 8px;
+}
+
+.portrait-upload-mark {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 23px;
+  height: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: theme.$primary;
+  color: #111;
+  font-size: 18px;
+  line-height: 21px;
+  font-weight: 400;
+}
+
+.portrait-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  width: 100%;
+  height: 84px;
+  padding: 8px 12px 0;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, .93);
+  border-top: 1px solid rgba(17, 17, 17, .08);
+  box-shadow: 0 -10px 25px rgba(17, 17, 17, .08);
+  backdrop-filter: blur(14px);
+}
+
+.portrait-action-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.portrait-make-button { @include type.text(primary-action);
+  width: 100%;
+  height: 53px;
+  border-radius: 53px;
+  background: theme.$primary;
+  color: theme.$on-primary-large;
+  
+  
+  
+  text-align: center;
+  box-shadow: 0 8px 18px rgba(theme.$primary, .24), inset 0 1px 0 rgba(255, 255, 255, .5);
+ display: flex;  align-items: center;  justify-content: center; }
+
+.portrait-cost { @include type.text(badge);
+  position: absolute;
+  top: -8px;
+  right: 12px;
+  min-width: 52px;
+  height: 28px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid theme.$primary-border;
+  border-radius: 10px;
+  background: theme.$primary-soft;
+  color: theme.$primary-text;
+  box-shadow: 0 4px 10px rgba(17, 17, 17, .12);
+  
+  
+  
+  pointer-events: none;
+}
+
+.portrait-note { @include type.text(caption);
+  display: block;
+  margin-top: 8px;
+  color: theme.$text-secondary;
+  
+  
+  text-align: center;
+}
+
+.portrait-safe-bar {
+  position: absolute;
+  bottom: 9px;
+  left: 121px;
+  width: 134px;
+  height: 5px;
+  border-radius: 5px;
+  background: #333;
+}
+
+.portrait-page--weapp .portrait-status,
+.portrait-page--weapp .portrait-capsule,
+.portrait-page--weapp .portrait-safe-bar {
+  display: none;
+}
+
+.portrait-page--weapp .portrait-header {
+  top: env(safe-area-inset-top);
+  height: 44px;
+  background: rgba(255, 255, 255, .94);
+}
+
+.portrait-page--weapp .portrait-stage {
+  top: calc(env(safe-area-inset-top) + 68px);
+  bottom: calc(132px + env(safe-area-inset-bottom));
+}
+
+.portrait-page--weapp .portrait-footer {
+  bottom: env(safe-area-inset-bottom);
+}
+
+/* 上传要求弹层：沿用品牌橙色 CTA、白底和 16px 圆角的项目规范 */
+.portrait-modal-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(17, 17, 17, .42);
+}
+
+.portrait-upload-sheet {
+  width: 100%;
+  padding: 22px 16px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: #fff;
+  box-shadow: 0 -14px 38px rgba(17, 17, 17, .18);
+  box-sizing: border-box;
+}
+
+.portrait-sheet-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.portrait-sheet-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.portrait-sheet-title { @include type.text(page);
+  color: theme.$text-primary;
+  
+  
+  
+}
+
+.portrait-sheet-subtitle { @include type.text(caption);
+  color: theme.$text-secondary;
+  
+  
+}
+
+.portrait-sheet-close {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #333;
+  font-size: 23px;
+  line-height: 26px;
+  font-weight: 300;
+}
+
+.portrait-guide-list {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.portrait-guide {
+  min-width: 0;
+  flex: 1;
+  text-align: center;
+}
+
+.portrait-guide-photo {
+  position: relative;
+  width: 100%;
+  height: 108px;
+  overflow: hidden;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  background: #f4f4f4;
+}
+
+.portrait-guide--unavailable .portrait-guide-photo {
+  border-color: rgba(theme.$error, .32);
+}
+
+.portrait-guide-status {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-sizing: border-box;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(23, 23, 23, .14);
+}
+
+.portrait-guide-status--allowed { background: theme.$success; }
+.portrait-guide-status--unavailable { background: theme.$error; }
+
+.portrait-guide-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.portrait-guide-image--blurred {
+  filter: blur(4px) saturate(.65);
+  transform: scale(1.04);
+}
+
+.portrait-guide-blur-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, .72);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  transform: translate(-50%, -50%);
+}
+
+.portrait-guide-label { @include type.text(item);
+  display: block;
+  margin-top: 8px;
+  color: theme.$text-primary;
+  
+  
+  
+}
+
+.portrait-choose-button { @include type.text(primary-action);
+  width: 100%;
+  height: 50px;
+  border-radius: 50px;
+  background: theme.$primary;
+  color: theme.$on-primary-large;
+  
+  
+  
+  text-align: center;
+ display: flex;  align-items: center;  justify-content: center; }
+
+.portrait-privacy-note { @include type.text(caption);
+  display: block;
+  margin-top: 10px;
+  color: theme.$text-secondary;
+  
+  
+  text-align: center;
+}
+
+.portrait-make-button:active,
+.portrait-choose-button:active,
+.portrait-sample:active,
+.portrait-upload:active,
+.portrait-sheet-close:active {
+  transform: scale(.98);
+}
+
+
+/* Brand tokens shared with the new visual skill; no mobile layout overrides. */
+.portrait-page, .portrait-page--weapp { background: theme.$page; }
+.portrait-page::before, .portrait-page::after { opacity: 0; }
+.portrait-status, .portrait-header { background: theme.$surface; backdrop-filter: none; }
+.portrait-header { border-color: theme.$border; }
+.portrait-capsule { background: theme.$surface-soft; }
+.portrait-stage { border-color: theme.$border; border-radius: 10px; box-shadow: none; }
+.portrait-swiper, .portrait-image { border-radius: 9px; }
+.portrait-image { filter: none; }
+.portrait-sample { border-color: theme.$border; border-radius: 8px; }
+.portrait-sample--active { border-color: theme.$primary; box-shadow: 0 0 0 1px theme.$primary-border; }
+.portrait-upload { box-shadow: 0 3px 12px rgba(23,23,23,.08); }
+.portrait-upload-mark { color: theme.$on-primary; }
+.portrait-footer { background: theme.$surface; border-color: theme.$border; box-shadow: 0 -4px 14px rgba(23,23,23,.025); backdrop-filter: none; }
+.portrait-make-button, .portrait-choose-button { @include buttons.primary; }
+.portrait-cost { background: theme.$primary-soft; border-color: theme.$primary-border; box-shadow: 0 2px 6px rgba(23,23,23,.04); }
+.portrait-modal-mask { background: rgba(23,23,23,.38); }
+.portrait-upload-sheet { border-radius: 16px 16px 0 0; box-shadow: 0 -8px 30px rgba(23,23,23,.10); }
+.portrait-sheet-close { background: theme.$surface-soft; color: theme.$text-body; }
+.portrait-guide-photo { border-color: theme.$border; border-radius: 8px; background: theme.$surface-soft; }
+.portrait-guide-blur-mark { background: theme.$error; }
+.portrait-make-button:active, .portrait-choose-button:active { background: theme.$primary-hover; }

@@ -1,0 +1,526 @@
+@use '../../styles/theme' as theme;
+@use '../../styles/typography' as type;
+@use '../../styles/buttons' as buttons;
+
+.coupons-page {
+  min-height: 100%;
+  padding: 0 0 28px;
+  background: theme.$surface-soft;
+  display: flex;
+  flex-direction: column;
+}
+
+.coupons-hero {
+  padding: 14px 16px 26px;
+  background: linear-gradient(180deg, #F8EAE0 0%, #FFF4EC 72%, theme.$surface 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.coupons-hero-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.coupons-hero-label {
+  display: block;
+  @include type.text(badge);
+  color: theme.$primary-text;
+}
+
+.coupons-summary-total {
+  margin-top: 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.coupons-summary-count {
+  @include type.text(balance);
+  color: theme.$text-primary;
+}
+
+.coupons-summary-unit {
+  @include type.text(caption);
+  color: theme.$text-body;
+}
+
+// Pure CSS tilted voucher stack vignette matching invite hero aesthetic
+.coupons-mini-deck {
+  position: relative;
+  width: 66px;
+  height: 52px;
+  flex: none;
+}
+
+.coupons-deck-back {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 48px;
+  height: 31px;
+  border-radius: 8px;
+  border: 1px solid theme.$primary-border;
+  background: theme.$primary-muted;
+  transform: rotate(8deg);
+}
+
+.coupons-deck-front {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  width: 54px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #FF7A36 0%, theme.$primary 100%);
+  box-shadow: 0 6px 14px rgba(theme.$primary, .24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coupons-deck-text {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.coupons-sheet {
+  position: relative;
+  z-index: 2;
+  margin-top: -14px;
+  border-radius: 18px 18px 0 0;
+  background: theme.$surface-soft;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.coupons-tabs-bar {
+  padding: 12px 16px 0;
+  background: theme.$surface;
+  border-bottom: 1px solid theme.$border;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.coupons-tabs {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.coupons-tabs .coupons-tab {
+  position: relative;
+  width: auto;
+  flex: none;
+  white-space: nowrap;
+  padding: 2px 2px 12px;
+  background: transparent;
+  @include type.text(item);
+  color: theme.$text-secondary;
+
+  &::after {
+    content: none;
+    border: 0;
+  }
+}
+
+.coupons-tabs .coupons-tab--active {
+  @include type.text(card-title);
+  color: theme.$text-primary;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    right: auto;
+    width: 24px;
+    height: 3px;
+    border: 0;
+    border-radius: 999px;
+    background: theme.$primary;
+    transform: translateX(-50%);
+    transform-origin: center;
+  }
+}
+
+.coupons-tabs-bar .coupons-get-more {
+  width: auto;
+  flex: none;
+  padding: 2px 0 12px;
+  white-space: nowrap;
+  @include type.text(label);
+  color: theme.$primary-text;
+}
+
+.coupons-content {
+  flex: 1;
+  padding: 14px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.coupons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wallet-coupon {
+  display: flex;
+  align-items: stretch;
+  min-height: 92px;
+  border: 1px solid theme.$primary-border;
+  border-radius: 14px;
+  background: theme.$surface;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(23, 23, 23, .03);
+}
+
+.wallet-coupon-stub {
+  position: relative;
+  width: 84px;
+  flex: none;
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-right: 1.5px dashed theme.$primary-border;
+  background: theme.$primary-soft;
+  color: theme.$primary-text;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: theme.$surface-soft;
+    border: 1px solid theme.$primary-border;
+  }
+
+  &::before { top: -6px; }
+  &::after { bottom: -6px; }
+}
+
+.wallet-coupon-amount-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+}
+
+.wallet-coupon-currency {
+  @include type.text(label);
+  color: theme.$primary-text;
+}
+
+.wallet-coupon-unit {
+  @include type.text(badge);
+  color: #15803D;
+}
+
+.wallet-coupon-amount {
+  @include type.text(amount);
+  color: theme.$primary-text;
+}
+
+.wallet-coupon-threshold {
+  @include type.text(caption);
+  color: theme.$primary-text;
+  text-align: center;
+}
+
+.wallet-coupon-main {
+  min-width: 0;
+  flex: 1;
+  padding: 12px 12px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wallet-coupon-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wallet-coupon-title-group {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wallet-coupon-type {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 6px;
+  @include type.text(caption);
+  font-weight: 600;
+
+  &--points {
+    background: #F3FBF6;
+    color: #15803D;
+  }
+
+  &--full {
+    background: theme.$primary-soft;
+    color: theme.$primary-text;
+  }
+
+  &--deduct {
+    background: #FFF8EB;
+    color: #9A5800;
+  }
+
+  &--used {
+    background: theme.$surface-selected;
+    color: theme.$text-secondary;
+  }
+}
+
+.wallet-coupon-name {
+  min-width: 0;
+  flex: 1;
+  @include type.text(card-title);
+  color: theme.$text-primary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wallet-coupon-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wallet-coupon-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wallet-coupon-scope {
+  @include type.text(caption);
+  color: theme.$text-body;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wallet-coupon-validity {
+  @include type.text(caption);
+  font-weight: 400;
+  color: theme.$text-secondary;
+
+  &--used {
+    color: theme.$text-muted;
+  }
+}
+
+.wallet-coupon-main .wallet-coupon-use {
+  width: auto;
+  flex: none;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  @include buttons.card-action;
+  @include type.text(badge);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+
+  &--points {
+    border-color: #CDEBD7;
+    background: #F3FBF6;
+    color: #15803D;
+  }
+
+  &--deduct {
+    border-color: #F3D59B;
+    background: #FFF8EB;
+    color: #9A5800;
+  }
+}
+
+.wallet-coupon--points {
+  border-color: #CDEBD7;
+
+  .wallet-coupon-stub {
+    border-right-color: #CDEBD7;
+    background: #F3FBF6;
+    color: #15803D;
+
+    &::before,
+    &::after { border-color: #CDEBD7; }
+  }
+
+  .wallet-coupon-amount,
+  .wallet-coupon-threshold {
+    color: #15803D;
+  }
+}
+
+.wallet-coupon--deduct {
+  border-color: #F3D59B;
+
+  .wallet-coupon-stub {
+    border-right-color: #F3D59B;
+    background: #FFF8EB;
+    color: #9A5800;
+
+    &::before,
+    &::after { border-color: #F3D59B; }
+  }
+
+  .wallet-coupon-currency,
+  .wallet-coupon-amount,
+  .wallet-coupon-threshold {
+    color: #9A5800;
+  }
+}
+
+.wallet-coupon-used-tag {
+  flex: none;
+  @include type.text(caption);
+  font-weight: 500;
+  color: theme.$text-muted;
+}
+
+.wallet-coupon--used {
+  border-color: theme.$border;
+  opacity: .88;
+
+  .wallet-coupon-stub {
+    background: theme.$surface-selected;
+    border-right-color: theme.$border;
+    color: theme.$text-secondary;
+
+    &::before,
+    &::after { border-color: theme.$border; }
+  }
+
+  .wallet-coupon-currency,
+  .wallet-coupon-unit,
+  .wallet-coupon-amount,
+  .wallet-coupon-threshold {
+    color: theme.$text-secondary;
+  }
+}
+
+.coupons-invite-strip {
+  margin-top: auto;
+  padding: 12px 14px;
+  border: 1px solid theme.$primary-border;
+  border-radius: 12px;
+  background: theme.$surface;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.coupons-invite-strip-copy {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.coupons-invite-strip-strong {
+  flex: none;
+  @include type.text(badge);
+  color: theme.$primary-text;
+}
+
+.coupons-invite-strip-text {
+  min-width: 0;
+  @include type.text(caption);
+  color: theme.$text-body;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coupons-invite-strip-link {
+  flex: none;
+  @include type.text(badge);
+  color: theme.$primary-text;
+}
+
+.coupons-empty {
+  padding: 40px 20px;
+  border: 1px solid theme.$border;
+  border-radius: 14px;
+  background: theme.$surface;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.coupons-empty-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid theme.$primary-border;
+  background: theme.$primary-soft;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coupons-empty-badge-text {
+  @include type.text(page);
+  color: theme.$primary;
+}
+
+.coupons-empty-title {
+  margin-top: 2px;
+  @include type.text(section);
+  color: theme.$text-primary;
+}
+
+.coupons-empty-desc {
+  max-width: 240px;
+  @include type.text(caption);
+  color: theme.$text-secondary;
+}
+
+.coupons-empty .coupons-empty-action {
+  width: auto;
+  margin-top: 8px;
+  height: 34px;
+  padding: 0 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  @include buttons.card-action;
+  @include type.text(badge);
+}

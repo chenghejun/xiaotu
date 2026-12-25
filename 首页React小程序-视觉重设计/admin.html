@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>欣禾惠享 · 运营后台（V1.3 邀请有礼）</title>
+    <link rel="stylesheet" href="./admin.css" />
+    <link rel="stylesheet" href="./src/preview/review.css" />
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="admin-sidebar" aria-label="后台导航">
+        <div class="admin-brand">
+          <div class="admin-brand-mark">兔</div>
+          <div class="admin-brand-copy">
+            <strong>欣禾惠享</strong>
+            <span>运营管理后台</span>
+          </div>
+        </div>
+
+        <div class="admin-nav-group">
+          <div class="admin-nav-label">运营管理</div>
+          <button type="button" class="admin-nav-item" data-side="overview">数据概览</button>
+          <button type="button" class="admin-nav-item active" data-side="invite">邀请有礼</button>
+        </div>
+
+        <div class="admin-nav-group">
+          <div class="admin-nav-label">用户资产</div>
+          <button type="button" class="admin-nav-item" data-side="users">用户列表</button>
+        </div>
+
+        <a class="admin-mini-link" href="./UI统一预览.html#invite-home" target="_top">查看小程序端（V1.3）↗</a>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div class="admin-breadcrumb" id="admin-breadcrumb">运营管理 / 邀请有礼</div>
+          <div class="admin-operator">
+            <span class="admin-operator-badge">运营管理员</span>
+          </div>
+        </header>
+
+        <section class="admin-page" id="overview-admin-page">
+          <div class="admin-page-head">
+            <div>
+              <h1 class="admin-page-title">数据概览</h1>
+              <p class="admin-page-sub">查看平台用户增长、邀请活动转化与奖励消耗情况</p>
+            </div>
+            <select id="overview-period" class="admin-select" aria-label="时间周期">
+              <option value="7">近 7 天</option>
+              <option value="30">近 30 天</option>
+              <option value="month">本月</option>
+            </select>
+          </div>
+
+          <div class="admin-metrics" id="overview-metrics">
+            <div class="admin-metric-card"><span>参与邀请用户</span><strong id="ov-inviters">128</strong><small>分享触达率 10.0%</small></div>
+            <div class="admin-metric-card"><span>成功邀请注册</span><strong id="ov-registered">46</strong><small>邀请转化率 35.9%</small></div>
+            <div class="admin-metric-card admin-metric-card--accent">
+              <span>奖励已使用 / 消耗</span>
+              <div class="admin-metric-split">
+                <div class="admin-metric-split-item">
+                  <strong id="ov-used-coupons">18 张</strong>
+                  <small>优惠券使用</small>
+                </div>
+                <div class="admin-metric-split-divider" aria-hidden="true"></div>
+                <div class="admin-metric-split-item">
+                  <strong id="ov-used-points">1,200 禾苗</strong>
+                  <small>禾苗消耗</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title">活动表现</h2>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>活动名称</th><th>邀请人数</th><th>成功注册</th><th>已发奖励</th><th>已使用 / 消耗</th><th>状态</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td id="ov-campaign-name">邀请好友，双方得奖励</td>
+                    <td id="ov-row-inviters">128</td>
+                    <td id="ov-row-registered">46</td>
+                    <td id="ov-row-issued">92 份</td>
+                    <td>
+                      <div class="admin-consumption">
+                        <span>优惠券 <strong id="ov-row-used-coupons">18 张</strong></span>
+                        <span>禾苗 <strong id="ov-row-used-points">1,200</strong></span>
+                      </div>
+                    </td>
+                    <td><span class="admin-state" id="ov-campaign-status">进行中</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-page active" id="invite-admin-page">
+          <div class="admin-page-head">
+            <div>
+              <h1 class="admin-page-title">邀请有礼</h1>
+              <p class="admin-page-sub">统一配置双方奖励规则，实时同步小程序端与卡券/禾苗发放记录</p>
+            </div>
+            <span class="admin-status-chip" id="campaign-chip">进行中</span>
+          </div>
+
+          <div class="admin-tabs" role="tablist" aria-label="邀请有礼管理标签">
+            <button type="button" class="admin-tab active" data-admin="settings" role="tab" aria-selected="true">活动设置</button>
+            <button type="button" class="admin-tab" data-admin="records" role="tab" aria-selected="false">邀请记录</button>
+          </div>
+
+          <div class="admin-panel active" id="settings-panel">
+            <div class="admin-card">
+              <h2 class="admin-card-title">活动基础信息</h2>
+              <div class="admin-form-grid">
+                <div class="admin-field">
+                  <label for="campaign-name">活动名称</label>
+                  <input id="campaign-name" value="邀请好友，双方得奖励" />
+                </div>
+                <div class="admin-field">
+                  <label for="campaign-status">活动状态</label>
+                  <select id="campaign-status">
+                    <option value="未开始">未开始</option>
+                    <option value="进行中" selected>进行中</option>
+                    <option value="已暂停">已暂停</option>
+                    <option value="已结束">已结束</option>
+                  </select>
+                </div>
+                <div class="admin-field">
+                  <label for="campaign-start">开始时间</label>
+                  <input id="campaign-start" type="date" value="2026-12-01" />
+                </div>
+                <div class="admin-field">
+                  <label for="campaign-end">结束时间</label>
+                  <input id="campaign-end" type="date" value="2027-01-31" />
+                </div>
+                <div class="admin-field admin-field--full">
+                  <label for="campaign-description">活动说明</label>
+                  <input id="campaign-description" value="好友完成登录后，邀请人与新用户双方均获得相同奖励（支持优惠券、禾苗积分或组合发放）" />
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h2 class="admin-card-title">奖励设置（双方同得）</h2>
+                <span class="admin-pill-warm">邀请人与好友获同等奖励</span>
+              </div>
+              <div class="admin-reward-grid">
+                <div class="admin-reward-box">
+                  <div class="admin-reward-box-head">
+                    <strong>赠送方式与积分</strong>
+                    <span>双方同享以下配置</span>
+                  </div>
+                  <div class="admin-field">
+                    <label for="shared-reward-type">赠送方式</label>
+                    <select id="shared-reward-type" class="reward-type">
+                      <option value="full">仅送满减优惠券</option>
+                      <option value="deduct">仅送抵扣券</option>
+                      <option value="full_deduct">满减优惠券 + 抵扣券</option>
+                      <option value="points">仅送禾苗积分</option>
+                      <option value="full_points" selected>满减优惠券 + 禾苗积分</option>
+                      <option value="deduct_points">抵扣券 + 禾苗积分</option>
+                    </select>
+                  </div>
+                  <div class="admin-field" id="shared-points-wrap">
+                    <label for="shared-points">赠送禾苗积分（双方各得）</label>
+                    <div class="admin-points-input">
+                      <input id="shared-points" type="number" min="1" step="10" value="100" />
+                      <span>禾苗</span>
+                    </div>
+                  </div>
+                  <div class="admin-summary-banner">
+                    <span>双方各自到账</span>
+                    <strong id="shared-preview-summary">满99减10元 + 100禾苗积分</strong>
+                  </div>
+                  <p class="admin-hint" id="shared-reward-hint"></p>
+                </div>
+
+                <div class="admin-reward-box" id="shared-coupon-fields">
+                  <div class="admin-reward-box-head">
+                    <strong id="shared-coupon-title">优惠券内容（双方均得）</strong>
+                    <span id="shared-coupon-status">启用中</span>
+                  </div>
+                  <div class="admin-subbox-grid">
+                    <div class="admin-field admin-field--full">
+                      <label for="shared-coupon-name">优惠券名称</label>
+                      <input id="shared-coupon-name" maxlength="24" value="满减券" />
+                    </div>
+                    <div class="admin-field">
+                      <label for="shared-coupon-amount">优惠金额（元）</label>
+                      <input id="shared-coupon-amount" type="number" min="1" step="1" value="10" />
+                    </div>
+                    <div class="admin-field" id="shared-threshold-wrap">
+                      <label for="shared-coupon-threshold">使用门槛（元）</label>
+                      <input id="shared-coupon-threshold" type="number" min="1" step="1" value="99" />
+                    </div>
+                    <div class="admin-field">
+                      <label for="shared-coupon-scope">适用范围</label>
+                      <select id="shared-coupon-scope">
+                        <option value="定制商品">定制商品</option>
+                        <option value="全场商品">全场商品</option>
+                      </select>
+                    </div>
+                    <div class="admin-field">
+                      <label for="shared-coupon-days">领取后有效天数</label>
+                      <input id="shared-coupon-days" type="number" min="1" step="1" value="7" />
+                    </div>
+                  </div>
+                  <div class="admin-subbox" id="shared-deduct-fields" hidden>
+                    <div class="admin-subbox-title">抵扣券内容（双方均得）</div>
+                    <div class="admin-subbox-grid">
+                      <div class="admin-field admin-field--full">
+                        <label for="shared-deduct-name">抵扣券名称</label>
+                        <input id="shared-deduct-name" maxlength="24" value="定制抵扣券" />
+                      </div>
+                      <div class="admin-field">
+                        <label for="shared-deduct-amount">抵扣金额（元）</label>
+                        <input id="shared-deduct-amount" type="number" min="1" step="1" value="20" />
+                      </div>
+                      <div class="admin-field">
+                        <label for="shared-deduct-scope">适用范围</label>
+                        <select id="shared-deduct-scope">
+                          <option value="定制商品">定制商品</option>
+                          <option value="全场商品">全场商品</option>
+                        </select>
+                      </div>
+                      <div class="admin-field">
+                        <label for="shared-deduct-days">领取后有效天数</label>
+                        <input id="shared-deduct-days" type="number" min="1" step="1" value="14" />
+                      </div>
+                    </div>
+                  </div>
+                  <p class="admin-hint" id="shared-coupon-hint">该优惠券将同时发放到邀请人与新用户卡包</p>
+                </div>
+              </div>
+
+              <div class="admin-trigger-row">
+                <div class="admin-field">
+                  <label>发放条件</label>
+                  <label class="admin-radio">
+                    <input type="radio" name="trigger" checked />
+                    <span>好友完成登录注册后自动绑定，双方同步到账（每位新用户限绑定一位邀请人）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="admin-form-actions">
+                <button type="button" class="admin-btn" id="save-draft">保存草稿</button>
+                <button type="button" class="admin-btn admin-btn--primary" id="publish-campaign">保存并发布</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-panel" id="records-panel">
+            <div class="admin-metrics">
+              <div class="admin-metric-card"><span>邀请人数</span><strong>128</strong></div>
+              <div class="admin-metric-card"><span>成功注册</span><strong>46</strong></div>
+              <div class="admin-metric-card"><span>已发奖励</span><strong>92 份</strong></div>
+              <div class="admin-metric-card admin-metric-card--accent"><span>奖励已使用 / 消耗</span><strong>18 份</strong></div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-filter-row">
+                <select id="date-filter" aria-label="时间范围">
+                  <option value="all">全部时间</option>
+                  <option value="today">今天</option>
+                  <option value="7">近 7 天</option>
+                  <option value="30">近 30 天</option>
+                </select>
+                <select id="state-filter" aria-label="发放状态">
+                  <option value="all">全部状态</option>
+                  <option value="success">已发放</option>
+                  <option value="pending">等待注册</option>
+                  <option value="failed">发放失败</option>
+                </select>
+                <input id="search-user" placeholder="搜索邀请人 / 新用户 ID" aria-label="搜索用户ID" />
+                <button type="button" class="admin-btn admin-btn--soft" id="reset-filter">重置</button>
+              </div>
+
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr><th>邀请人 ID</th><th>新用户 ID</th><th>注册时间</th><th>邀请人奖励</th><th>新用户奖励</th><th>操作</th></tr>
+                  </thead>
+                  <tbody id="record-table-body">
+                    <tr data-state="success" data-user="U10026 U20831">
+                      <td>U10026</td><td>U20831</td><td>2026-12-10 14:20</td>
+                      <td><strong class="admin-reward-label" data-reward-record="shared">满99减10元 + 100禾苗积分</strong><span class="admin-state">已发放</span></td>
+                      <td><strong class="admin-reward-label" data-reward-record="shared">满99减10元 + 100禾苗积分</strong><span class="admin-state">已发放</span></td>
+                      <td><button type="button" class="admin-link-btn" data-detail-row>查看</button></td>
+                    </tr>
+                    <tr data-state="success" data-user="U10008 U20830">
+                      <td>U10008</td><td>U20830</td><td>2026-12-10 13:05</td>
+                      <td><strong class="admin-reward-label" data-reward-record="shared">满99减10元 + 100禾苗积分</strong><span class="admin-state">已发放</span></td>
+                      <td><strong class="admin-reward-label" data-reward-record="shared">满99减10元 + 100禾苗积分</strong><span class="admin-state">已发放</span></td>
+                      <td><button type="button" class="admin-link-btn" data-detail-row>查看</button></td>
+                    </tr>
+                    <tr data-state="pending" data-user="U10015">
+                      <td>U10015</td><td>—</td><td>等待注册</td>
+                      <td><span class="admin-state admin-state--pending">未触发</span></td>
+                      <td>—</td>
+                      <td><button type="button" class="admin-link-btn" disabled>—</button></td>
+                    </tr>
+                    <tr data-state="failed" data-user="U10012 U20812">
+                      <td>U10012</td><td>U20812</td><td>2026-12-09 10:42</td>
+                      <td><strong class="admin-reward-label" data-reward-record="shared">满99减10元 + 100禾苗积分</strong><span class="admin-state admin-state--failed">发放失败</span></td>
+                      <td><strong class="admin-reward-label" data-reward-record="shared">满99减10元 + 100禾苗积分</strong><span class="admin-state">已发放</span></td>
+                      <td><button type="button" class="admin-link-btn admin-retry-btn">查看原因 / 重试</button></td>
+                    </tr>
+                    <tr data-state="success" data-user="U10031 U20802">
+                      <td>U10031</td><td>U20802</td><td>2026-12-08 16:18</td>
+                      <td><strong class="admin-reward-label" data-reward-record="shared">满99减10元 + 100禾苗积分</strong><span class="admin-state">已发放</span></td>
+                      <td><strong class="admin-reward-label" data-reward-record="shared">满99减10元 + 100禾苗积分</strong><span class="admin-state">已发放</span></td>
+                      <td><button type="button" class="admin-link-btn" data-detail-row>查看</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="admin-empty-filter" id="empty-filter" hidden>没有符合筛选条件的记录</div>
+              </div>
+
+              <div class="admin-table-foot">
+                <span>共 46 条邀请记录</span>
+                <span>‹ 1 2 3 … 10 ›</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-page" id="users-admin-page">
+          <div class="admin-page-head">
+            <div>
+              <h1 class="admin-page-title">用户列表</h1>
+              <p class="admin-page-sub">查看小程序用户资产、邀请绑定关系与优惠券持有状态</p>
+            </div>
+          </div>
+
+          <div class="admin-metrics">
+            <div class="admin-metric-card"><span>总用户数</span><strong>1,286</strong></div>
+            <div class="admin-metric-card"><span>已发起邀请</span><strong>128</strong></div>
+            <div class="admin-metric-card"><span>受邀新注册</span><strong>46</strong></div>
+            <div class="admin-metric-card admin-metric-card--accent"><span>持有效优惠券</span><strong>84 人</strong></div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-filter-row">
+              <select id="user-role-filter" aria-label="用户身份筛选">
+                <option value="all">全部用户</option>
+                <option value="inviter">邀请人</option>
+                <option value="invited">受邀新用户</option>
+                <option value="normal">自然注册</option>
+              </select>
+              <input id="user-search-input" placeholder="搜索用户 ID / 手机号" aria-label="搜索用户" />
+              <button type="button" class="admin-btn admin-btn--soft" id="user-reset-btn">重置</button>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>用户 ID</th><th>手机号</th><th>邀请关系</th><th>禾苗余额</th><th>可用券</th><th>注册时间</th><th>操作</th></tr>
+                </thead>
+                <tbody id="users-table-body">
+                  <tr data-role="inviter" data-user="U10026 18623578816"><td>U10026</td><td>186****8816</td><td>累计邀请 3 人</td><td>900 禾苗</td><td>2 张</td><td>2026-10-14 12:55</td><td><button type="button" class="admin-link-btn" data-user-detail="U10026">查看</button></td></tr>
+                  <tr data-role="invited" data-user="U20831 13800130831"><td>U20831</td><td>138****0831</td><td>受邀于 U10026</td><td>100 禾苗</td><td>0 张</td><td>2026-12-10 14:20</td><td><button type="button" class="admin-link-btn" data-user-detail="U20831">查看</button></td></tr>
+                  <tr data-role="inviter" data-user="U10008 13900130008"><td>U10008</td><td>139****0008</td><td>累计邀请 2 人</td><td>420 禾苗</td><td>1 张</td><td>2026-11-03 10:11</td><td><button type="button" class="admin-link-btn" data-user-detail="U10008">查看</button></td></tr>
+                  <tr data-role="invited" data-user="U20830 13700130830"><td>U20830</td><td>137****0830</td><td>受邀于 U10008</td><td>100 禾苗</td><td>0 张</td><td>2026-12-10 13:05</td><td><button type="button" class="admin-link-btn" data-user-detail="U20830">查看</button></td></tr>
+                  <tr data-role="normal" data-user="U10005 13500130005"><td>U10005</td><td>135****0005</td><td>自然用户</td><td>260 禾苗</td><td>1 张</td><td>2026-10-20 09:30</td><td><button type="button" class="admin-link-btn" data-user-detail="U10005">查看</button></td></tr>
+                </tbody>
+              </table>
+              <div class="admin-empty-filter" id="users-empty-filter" hidden>没有匹配的用户</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="admin-modal-mask" id="admin-modal-mask" hidden>
+      <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+        <div class="admin-modal-head">
+          <h3 id="admin-modal-title">记录详情</h3>
+          <button type="button" class="admin-modal-close" id="admin-modal-close" aria-label="关闭">×</button>
+        </div>
+        <div class="admin-modal-body" id="admin-modal-body"></div>
+        <div class="admin-modal-foot">
+          <button type="button" class="admin-btn admin-btn--primary" id="admin-modal-ok">知道了</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+    <script src="./admin.js"></script>
+    <script src="./admin-review.js"></script>
+  </body>
+</html>

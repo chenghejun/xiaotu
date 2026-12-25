@@ -1,0 +1,537 @@
+@use '../../styles/theme' as theme;
+@use '../../styles/typography' as type;
+@use '../../styles/buttons' as buttons;
+
+.one-click-page {
+  background: #F8F9FA;
+}
+.one-click-page .custom-shell-header {
+  border-bottom: 1px solid theme.$border;
+  background: #FFFFFF;
+}
+
+.one-click-content {
+  padding: 12px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+// 核心画布卡片
+.one-click-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 290px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1.5px dashed #FFD2BE;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(23, 23, 23, 0.03);
+  transition: all 0.22s ease;
+}
+
+.one-click-canvas--filled {
+  border-style: solid;
+  border-color: theme.$border;
+  background: #FFFFFF;
+}
+
+.one-click-canvas-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 30%, #FFF9F5 0%, #FFFFFF 85%);
+  cursor: pointer;
+}
+
+.one-click-canvas-icon-wrap {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 3px 10px rgba(255, 85, 0, 0.12));
+}
+
+.one-click-canvas-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.one-click-canvas-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  color: theme.$text-primary;
+}
+
+.one-click-canvas-sub {
+  font-size: 11px;
+  color: theme.$text-secondary;
+  margin-top: 3px;
+}
+
+.one-click-canvas-action {
+  margin-top: 13px;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: theme.$primary;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(theme.$primary, 0.22);
+}
+
+.one-click-canvas-action-plus {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+// 已载入画布照片
+.one-click-canvas-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.one-click-canvas-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.one-click-canvas-status {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  color: #16A34A;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.one-click-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #16A34A;
+}
+
+.one-click-canvas-change-btn {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  color: theme.$text-primary;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.one-click-change-svg {
+  width: 14px;
+  height: 14px;
+  stroke: theme.$text-primary;
+}
+
+// 双槽卡片网格
+.one-click-slots-grid {
+  display: flex;
+  gap: 10px;
+}
+
+.one-click-slot-card {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid theme.$border;
+  box-shadow: 0 2px 8px rgba(23, 23, 23, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.one-click-slot-card:hover {
+  border-color: theme.$border-strong;
+}
+
+.one-click-slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.one-click-slot-header-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.one-click-slot-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: theme.$text-primary;
+}
+
+.one-click-slot-arrow {
+  font-size: 14px;
+  color: theme.$text-muted;
+}
+
+.one-click-slot-well {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: #F6F7F8;
+  border: 1px dashed #D0D5DD;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.one-click-slot-well--filled {
+  border-style: solid;
+  border-color: theme.$border;
+  background: #FFFFFF;
+}
+
+.one-click-slot-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.one-click-slot-plus {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #D0D5DD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: theme.$text-secondary;
+  line-height: 1;
+}
+
+.one-click-slot-tip {
+  font-size: 11px;
+  color: theme.$text-secondary;
+  font-weight: 500;
+}
+
+.one-click-slot-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.one-click-slot-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.one-click-slot-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 4px 6px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+  display: flex;
+  align-items: center;
+}
+
+.one-click-slot-name {
+  font-size: 10px;
+  color: #FFFFFF;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// 文字替换坞
+.one-click-text-card {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid theme.$border;
+  box-shadow: 0 2px 8px rgba(23, 23, 23, 0.02);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.one-click-text-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #FFF3EB;
+  color: theme.$primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.one-click-text-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.one-click-text-input-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.one-click-text-labels {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.one-click-text-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: theme.$text-primary;
+}
+
+.one-click-text-origin {
+  font-size: 10px;
+  color: theme.$text-muted;
+}
+
+.one-click-text-input {
+  font-size: 13px;
+  color: theme.$text-primary;
+  height: 24px;
+  line-height: 24px;
+  padding: 0;
+}
+
+.one-click-text-placeholder {
+  color: #A6ABB4;
+  font-size: 12px;
+}
+
+.one-click-text-clear {
+  padding: 4px;
+  color: theme.$text-muted;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+// 底部单按钮操作栏
+.one-click-footer-dock {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.one-click-generate {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.one-click-generate-text {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.one-click-generate--ready {
+  @include buttons.primary;
+  border: none;
+}
+
+.one-click-generate--disabled {
+  background: #F2F4F7 !important;
+  color: #98A2B3 !important;
+  border: 1px solid #EAECF0 !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+}
+
+// 弹出商品选择半屏
+.one-click-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(23, 23, 23, 0.45);
+  display: flex;
+  align-items: flex-end;
+  backdrop-filter: blur(4px);
+}
+
+.one-click-sheet {
+  width: 100%;
+  padding: 12px 18px 30px;
+  background: #FFFFFF;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.one-click-sheet-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: #E5E7EB;
+  margin: 0 auto 12px;
+}
+
+.one-click-sheet-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.one-click-sheet-heading > text {
+  font-size: 16px;
+  font-weight: 600;
+  color: theme.$text-primary;
+}
+
+.one-click-sheet-close {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: theme.$text-secondary;
+  border-radius: 50%;
+  background: #F1F2F4;
+}
+
+.one-click-product-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.one-click-product-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid theme.$border;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.one-click-product-option--selected {
+  border-color: theme.$primary;
+  background: #FFF9F5;
+}
+
+.one-click-product-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.one-click-product-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.one-click-product-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: theme.$text-primary;
+}
+
+.one-click-product-desc {
+  font-size: 12px;
+  color: theme.$text-secondary;
+}
+
+.one-click-product-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #D0D5DD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.one-click-product-option--selected .one-click-product-radio {
+  border-color: theme.$primary;
+}
+
+.one-click-product-radio-inner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: theme.$primary;
+}

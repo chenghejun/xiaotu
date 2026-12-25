@@ -1,0 +1,52 @@
+@use './styles/typography' as type;
+@use './styles/theme' as theme;
+
+html, body, page {
+  @include type.text(body);
+  font-family: type.$family;
+  color: theme.$text-body;
+  -webkit-text-size-adjust: 100%;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background: theme.$page;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+    color: transparent;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+    color: transparent;
+  }
+}
+
+taro-scroll-view-core,
+.taro-scroll-view__scroll-x,
+.taro-scroll-view__scroll-y,
+.taro-scroll--enhanced {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+
+  &::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    color: transparent !important;
+  }
+}

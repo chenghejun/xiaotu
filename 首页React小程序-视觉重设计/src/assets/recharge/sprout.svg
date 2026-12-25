@@ -1,0 +1,23 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="paper" x1="63" y1="36" x2="133" y2="145" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="#FFF8F3"/></linearGradient>
+    <linearGradient id="leaf" x1="69" y1="54" x2="116" y2="108" gradientUnits="userSpaceOnUse"><stop stop-color="#FFAF71"/><stop offset=".55" stop-color="#FF722D"/><stop offset="1" stop-color="#FF5500"/></linearGradient>
+    <linearGradient id="edge" x1="51" y1="39" x2="133" y2="145" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="#FFD6BE"/></linearGradient>
+    <filter id="shadow" x="17" y="16" width="154" height="160" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#B84D17" flood-opacity=".1"/></filter>
+  </defs>
+  <circle cx="94" cy="90" r="73" fill="#FFE9D9" fill-opacity=".5"/>
+  <path d="M23 99C13 61 43 20 88 18M165 70C177 112 149 154 105 161" stroke="#FFCEAE" stroke-width="1"/>
+  <circle cx="24" cy="104" r="3" fill="#FFB58B"/>
+  <circle cx="156" cy="133" r="2" fill="#FFB58B"/>
+  <g transform="rotate(-10 94 91)" filter="url(#shadow)">
+    <rect x="53" y="39" width="86" height="111" rx="19" fill="#FFDCC6"/>
+    <rect x="49" y="34" width="86" height="111" rx="19" fill="url(#paper)" stroke="url(#edge)" stroke-width="1.5"/>
+    <path d="M68 126H116" stroke="#FFD6BE" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M92 115V79" stroke="#FF5500" stroke-width="5" stroke-linecap="round"/>
+    <path d="M91 94C75 94 65 83 66 70C81 70 91 79 91 94Z" fill="url(#leaf)"/>
+    <path d="M94 83C93 64 103 52 118 52C119 68 109 81 94 85V83Z" fill="url(#leaf)"/>
+    <path d="M70 75L88 91M114 57L97 80" stroke="white" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <path d="M147 26L149.8 33.2L157 36L149.8 38.8L147 46L144.2 38.8L137 36L144.2 33.2L147 26Z" fill="#FF5500"/>
+  <path d="M35 131L36.4 134.6L40 136L36.4 137.4L35 141L33.6 137.4L30 136L33.6 134.6L35 131Z" fill="#FF9C68"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="#3F3F46" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>更换图案</title>
+  <path d="M 10.25 19.25 L 5.75 19.25 C 4.37 19.25 3.25 18.13 3.25 16.75 L 3.25 6.25 C 3.25 4.87 4.37 3.75 5.75 3.75 L 16.25 3.75 C 17.63 3.75 18.75 4.87 18.75 6.25 L 18.75 9.25" />
+  <path d="M 3.75 15.5 L 8.0 11.25 L 10.75 14.0" />
+  <path d="M 12.75 13.75 L 21.25 13.75" />
+  <path d="M 18.75 11.25 L 21.25 13.75 L 18.75 16.25" />
+  <path d="M 21.25 19.25 L 12.75 19.25" />
+  <path d="M 15.25 16.75 L 12.75 19.25 L 15.25 21.75" />
+  <circle cx="7.75" cy="7.75" r="1.05" fill="#3F3F46" stroke="none" />
+</svg>
